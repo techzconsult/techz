@@ -10,7 +10,6 @@ const CLIENT_TESTIMONIALS = [
       'Techzconsult rebuilt our core operations portal ahead of schedule and eliminated the bottlenecks our branches had struggled with for years. Their engineers communicate clearly, anticipate edge cases early, and treat our business outcomes as their own.',
     author: 'Nadeesha Wijesinghe',
     role: 'Director of Operations',
-    company: 'Ceylon Meridian Holdings',
     practice: 'Full Stack Engineering',
   },
   {
@@ -19,7 +18,6 @@ const CLIENT_TESTIMONIALS = [
       'Instead of pitching abstract AI hype, the Techzconsult team audited our document workflows and delivered a private automation pipeline our analysts rely on every single day. Turnaround time dropped dramatically within the first month.',
     author: 'Rohan Senanayake',
     role: 'Head of Digital Strategy',
-    company: 'Harborline Logistics Group',
     practice: 'AI Engineering',
   },
   {
@@ -28,7 +26,6 @@ const CLIENT_TESTIMONIALS = [
       'The Psychological Safety and 10X Leadership workshops transformed how our managers run team meetings and give feedback. People speak up earlier, collaborate across departments with genuine trust, and take real ownership of results.',
     author: 'Farhana Cassim',
     role: 'Chief People Officer',
-    company: 'Serendib Commercial Group',
     practice: '10X Leadership Academy',
   },
   {
@@ -37,7 +34,6 @@ const CLIENT_TESTIMONIALS = [
       'Expanding our finance, customer care, and business development capacity through Techzconsult gave us seasoned professionals who integrated seamlessly into our daily workflows. Their governance and responsiveness set them apart.',
     author: 'Dinesh Karunaratne',
     role: 'Managing Partner',
-    company: 'Horizon Trade Partners',
     practice: 'Business Process Outsourcing',
   },
 ];
@@ -95,9 +91,7 @@ export default function TestimonialsSection() {
               <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-[15px] font-bold text-[#091326]">{item.author}</p>
-                  <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5">
-                    {item.role} · {item.company}
-                  </p>
+                  <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5">{item.role}</p>
                 </div>
               </div>
             </article>
