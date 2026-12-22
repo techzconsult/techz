@@ -10,6 +10,12 @@ import whoWeAreImg from '@/src/assets/images/who_we_are_leadership_1795963059404
 import impactFullstackImg from '@/src/assets/images/impact_fullstack_tech_1795976684095.jpg';
 import impactAiImg from '@/src/assets/images/impact_ai_copilot_1795976684774.jpg';
 import impactBpoImg from '@/src/assets/images/impact_bpo_workspace_1795976685128.jpg';
+import techAgentsWorkflowImg from '@/src/assets/images/tech_agents_workflow_1797933488407.jpg';
+import techWebPlatformImg from '@/src/assets/images/tech_web_platform_1797933487783.jpg';
+import techCostAnalyticsImg from '@/src/assets/images/tech_cost_analytics_1797933491037.jpg';
+import techSmbAutomationImg from '@/src/assets/images/tech_smb_automation_1797933490906.jpg';
+import techGenerativeStudioImg from '@/src/assets/images/tech_generative_studio_1797933489426.jpg';
+import techCybersecuritySocImg from '@/src/assets/images/tech_cybersecurity_soc_1797933489464.jpg';
 
 export const WHO_WE_ARE_IMAGE = whoWeAreImg;
 
@@ -24,7 +30,13 @@ export type SeedImageKey =
   | 'whoWeAre'
   | 'impactFullstack'
   | 'impactAi'
-  | 'impactBpo';
+  | 'impactBpo'
+  | 'techAgentsWorkflow'
+  | 'techWebPlatform'
+  | 'techCostAnalytics'
+  | 'techSmbAutomation'
+  | 'techGenerativeStudio'
+  | 'techCybersecuritySoc';
 
 export const SEED_IMAGE_MAP: Record<SeedImageKey, StaticImageData> = {
   ai: aiImg,
@@ -38,9 +50,22 @@ export const SEED_IMAGE_MAP: Record<SeedImageKey, StaticImageData> = {
   impactFullstack: impactFullstackImg,
   impactAi: impactAiImg,
   impactBpo: impactBpoImg,
+  techAgentsWorkflow: techAgentsWorkflowImg,
+  techWebPlatform: techWebPlatformImg,
+  techCostAnalytics: techCostAnalyticsImg,
+  techSmbAutomation: techSmbAutomationImg,
+  techGenerativeStudio: techGenerativeStudioImg,
+  techCybersecuritySoc: techCybersecuritySocImg,
 };
 
 export const PRESET_IMAGE_OPTIONS: { key: SeedImageKey; label: string }[] = [
+  { key: 'techAgentsWorkflow', label: 'AI Agent Workflow Workstation' },
+  { key: 'techWebPlatform', label: 'Full Stack Web Engineering Desk' },
+  { key: 'techCostAnalytics', label: 'Cloud Cost & Efficiency Telemetry' },
+  { key: 'techSmbAutomation', label: 'SMB Automated Operations Hub' },
+  { key: 'techGenerativeStudio', label: 'Digital Content Engineering Studio' },
+  { key: 'techCybersecuritySoc', label: 'Enterprise Cybersecurity SOC' },
+  { key: 'fullstack', label: 'Cloud Architecture Engineering Team' },
   { key: 'impactAi', label: 'AI Computing Architecture' },
   { key: 'impactFullstack', label: 'Enterprise Server Corridor' },
   { key: 'impactBpo', label: 'Modern Operations Workspace' },
@@ -73,6 +98,7 @@ export interface NewsArticle {
   reportLabel: string;
   category: NewsCategory;
   secondaryCategories?: NewsCategory[];
+  tags?: string[];
   title: string;
   subtitle: string;
   excerpt: string;
@@ -93,6 +119,11 @@ export interface NewsArticle {
     heading: string;
     paragraphs: string[];
   }[];
+  deeperUpdate?: {
+    heading: string;
+    content: string;
+  };
+  socialPrompt?: string;
 }
 
 export const NEWS_CATEGORIES: ('All' | NewsCategory)[] = [
@@ -105,6 +136,526 @@ export const NEWS_CATEGORIES: ('All' | NewsCategory)[] = [
 ];
 
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: 'how-ai-agents-are-transforming-business-operations-in-2026',
+    reportLabel: 'OPERATIONS BRIEF',
+    category: 'AI Engineering',
+    secondaryCategories: ['BPO & Operations'],
+    tags: ['AI Agents', 'Business Operations', 'Workflow Automation'],
+    title: 'How AI Agents Are Transforming Business Operations in 2026',
+    subtitle:
+      'Static automation followed rigid scripts—in 2026, goal-driven AI agents reason across live systems, coordinate multi-step workflows, and eliminate bottlenecks before teams even notice them.',
+    excerpt:
+      'From order reconciliation to client onboarding, autonomous AI agents are shifting modern operations from manual handoffs to supervised, high-velocity execution.',
+    date: 'December 20, 2026',
+    dateISO: '2026-12-20',
+    readMinutes: 6,
+    trending: true,
+    coverImage: 'techAgentsWorkflow',
+    coverImageAlt: 'Multi-monitor enterprise AI operations workstation displaying automated workflow node pipelines and cloud status metrics',
+    keyTakeaways: [
+      'AI agents differ from legacy bots by planning multi-step actions across ERPs, CRMs, and communication channels.',
+      'Finance reconciliation, customer triage, and vendor onboarding deliver the fastest operational payback.',
+      'Structured human-in-the-loop checkpoints keep high-stakes decisions auditable and safe.',
+    ],
+    sections: [
+      {
+        heading: 'Why 2026 Marks the Shift From Single Prompts to Operational Agents',
+        paragraphs: [
+          'For years, businesses experimented with standalone chat tools that required employees to copy, paste, verify, and manually enter outputs back into enterprise software. In 2026, that friction is disappearing rapidly as organisations adopt purpose-built AI agents capable of interacting securely with live business systems under clear operational rules.',
+          'Rather than waiting for step-by-step instructions, modern agents evaluate incoming requests, inspect supporting records across accounting or inventory platforms, draft compliant responses, and route edge cases straight to managers. Operations teams regain hours previously lost to repetitive status checks and fragmented spreadsheets.',
+        ],
+      },
+      {
+        heading: 'Where Companies Are Seeing Measurable Day-One Gains',
+        paragraphs: [
+          'High-volume coordination departments—such as procurement, logistics tracking, customer care, and accounts payable—are capturing the clearest return. When an invoice arrives with mismatched quantities or missing tax codes, an AI operations agent flags the exact line discrepancy, cross-references purchase orders, and prepares an approval brief in seconds rather than days.',
+          'Equally transformative is internal knowledge routing. New hires and branch managers no longer wait on senior specialists to locate policy clauses or historical client commitments; grounded agents surface verified answers with direct source citations inside the tools teams already use.',
+        ],
+      },
+      {
+        heading: 'Designing Guardrails That Protect Reliability and Accountability',
+        paragraphs: [
+          'Autonomous capability without governance creates operational risk. Forward-looking companies treat AI agents with the same rigour as financial controls—enforcing strict role-based permissions, deterministic validation before data writes, and transparent activity logs that auditors can trace end to end.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: How Leaders Should Roll Out Agents Safely',
+      content:
+        'Start with one bounded, high-friction workflow where exceptions are easy to measure—such as incoming client onboarding or vendor compliance checks. Run agents in shadow mode for two weeks to benchmark accuracy against human baselines before enabling supervised production execution.',
+    },
+    socialPrompt:
+      'Want practical breakdowns on deploying reliable AI agents across Sri Lankan and international business operations? Follow our ongoing engineering notes on Facebook, Instagram, and LinkedIn.',
+  },
+  {
+    slug: 'the-rise-of-ai-powered-websites-whats-next-for-web-development',
+    reportLabel: 'WEB ARCHITECTURE',
+    category: 'Full Stack',
+    secondaryCategories: ['AI Engineering'],
+    tags: ['AI Websites', 'Web Development', 'Next-Gen UX'],
+    title: "The Rise of AI-Powered Websites: What's Next for Web Development?",
+    subtitle:
+      'Brochure websites built around static menus are giving way to adaptive web platforms that understand visitor intent, answer nuanced questions instantly, and guide buyers straight to action.',
+    excerpt:
+      'Discover how modern web engineering blends high-speed full stack foundations with contextual intelligence to raise conversion rates and customer trust.',
+    date: 'December 18, 2026',
+    dateISO: '2026-12-18',
+    readMinutes: 6,
+    trending: true,
+    coverImage: 'techWebPlatform',
+    coverImageAlt: 'Modern full stack web engineering workstation displaying component architecture alongside Core Web Vitals telemetry',
+    keyTakeaways: [
+      'AI-powered websites combine sub-second page rendering with natural-language discovery and guided workflows.',
+      'Semantic search and contextual qualification turn passive browsers into high-intent business inquiries.',
+      'Performance, accessibility, and clean server-side engineering remain non-negotiable foundations.',
+    ],
+    sections: [
+      {
+        heading: 'The End of One-Size-Fits-All Navigation',
+        paragraphs: [
+          'Most corporate websites still force every visitor—from technical evaluators to busy procurement leads—through the exact same five-page menu structure. Visitors hunting for a specific capability, delivery timeline, or compliance answer often abandon the site before finding what they need.',
+          'AI-powered websites reverse that dynamic by pairing disciplined visual architecture with contextual discovery. Whether through intent-aware search bars, interactive requirement estimators, or domain-grounded concierges, modern platforms meet visitors where they are and surface exact answers in seconds.',
+        ],
+      },
+      {
+        heading: 'What Changes for Full Stack Engineering Teams',
+        paragraphs: [
+          'Adding intelligence to the web does not replace sound software engineering—it demands higher standards. Streaming responses, hybrid search indexes, strict input sanitisation, and edge caching must work seamlessly together so intelligent features feel instantaneous rather than sluggish.',
+          'Web teams are also rethinking structured content APIs. When product specifications, case studies, and service documentation are cleanly modelled on the server, both human visitors and AI-driven discovery layers interpret the brand accurately without fabricated claims.',
+        ],
+      },
+      {
+        heading: 'Preparing Your Next Web Platform for 2027 and Beyond',
+        paragraphs: [
+          'The next wave of web development rewards sites built as living digital ecosystems—fast, mobile-first, cleanly structured for search engines and AI answer engines alike, and tightly connected to CRM and booking workflows so every visitor interaction drives measurable pipeline value.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Balancing Speed, Brand Voice, and AI Utility',
+      content:
+        'Never bolt heavy third-party widgets onto slow legacy pages. High-converting AI websites ground their interactive assistants strictly in curated first-party documentation while preserving fast Core Web Vitals and uncluttered editorial design.',
+    },
+    socialPrompt:
+      'Exploring an intelligent redesign or next-generation web platform? Stay updated with our latest web engineering launches and UI showcases on Facebook, Instagram, and LinkedIn.',
+  },
+  {
+    slug: 'how-businesses-are-using-ai-to-reduce-operational-costs',
+    reportLabel: 'EFFICIENCY REPORT',
+    category: 'BPO & Operations',
+    secondaryCategories: ['AI Engineering'],
+    tags: ['Cost Reduction', 'Process Efficiency', 'Enterprise AI'],
+    title: 'How Businesses Are Using AI to Reduce Operational Costs',
+    subtitle:
+      'Rising overheads do not have to shrink margins—disciplined companies are using targeted AI workflows to cut administrative waste while keeping service quality high.',
+    excerpt:
+      'A clear-eyed breakdown of where artificial intelligence trims real operating expenses across back-office administration, support desks, and multi-branch reporting.',
+    date: 'December 16, 2026',
+    dateISO: '2026-12-16',
+    readMinutes: 5,
+    trending: true,
+    coverImage: 'techCostAnalytics',
+    coverImageAlt: 'Enterprise cloud efficiency workstation displaying cost-reduction trends and workflow automation savings metrics',
+    keyTakeaways: [
+      'True cost savings come from eliminating repetitive rework, manual data entry, and slow error resolution.',
+      'Combining skilled BPO teams with AI co-pilots multiplies output per specialist without compromising empathy.',
+      'Intelligent model routing avoids runaway software and inference bills as adoption scales.',
+    ],
+    sections: [
+      {
+        heading: 'Targeting Hidden Margin Leaks Across Daily Operations',
+        paragraphs: [
+          'In many growing enterprises, operational bloat hides inside routine administrative handoffs: staff re-keying PDF purchase orders into accounting suites, manually compiling weekly branch reports, or spending hours sorting routine customer queries before complex issues even get attention.',
+          'Rather than sweeping organisational disruption, the sharpest cost reductions in 2026 come from automating those exact micro-bottlenecks. Document extraction, automated expense classification, and instant summary drafting trim processing cycles from hours down to minutes.',
+        ],
+      },
+      {
+        heading: 'The Hybrid Advantage: Empowering Teams Instead of Over-Hiring',
+        paragraphs: [
+          'When companies pair trained operational specialists with domain-specific AI assistants, existing teams absorb seasonal spikes and new client accounts smoothly without urgent emergency hiring cycles or overtime burn.',
+          'Equally important, automated anomaly detection catches duplicate vendor billing, missed SLAs, and inventory leakage early—protecting working capital before small errors compound over a quarter.',
+        ],
+      },
+      {
+        heading: 'Controlling AI Spend While Scaling Usage',
+        paragraphs: [
+          'Smart organisations also engineer cost discipline into their AI stack itself. By routing routine classification tasks to lightweight, fast models and reserving heavier reasoning models for complex synthesis, businesses consistently cut inference expenses while improving response speed.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Measuring Net ROI Before Scaling',
+      content:
+        'Track three concrete metrics on every efficiency initiative: hours saved per completed transaction, error-rework rate, and cost per resolved ticket. Clear unit economics keep every AI investment accountable to the balance sheet.',
+    },
+    socialPrompt:
+      'Discover how our BPO and AI engineering teams help companies operate leaner without sacrificing service excellence—connect with Techzconsult on Facebook, Instagram, and LinkedIn.',
+  },
+  {
+    slug: 'ai-automation-the-next-competitive-advantage-for-small-businesses',
+    reportLabel: 'SME GROWTH',
+    category: 'AI Engineering',
+    secondaryCategories: ['BPO & Operations'],
+    tags: ['SME Growth', 'AI Automation', 'Competitive Edge'],
+    title: 'AI Automation: The Next Competitive Advantage for Small Businesses',
+    subtitle:
+      'Enterprise-grade responsiveness is no longer reserved for giant corporations—lean small businesses are using practical AI automation to punch far above their headcount.',
+    excerpt:
+      'How small and mid-sized companies automate quotations, follow-ups, scheduling, and customer support to outpace slower, larger competitors.',
+    date: 'December 14, 2026',
+    dateISO: '2026-12-14',
+    readMinutes: 5,
+    trending: false,
+    coverImage: 'techSmbAutomation',
+    coverImageAlt: 'Synchronized laptop and tablet Operations Hub displaying automated order processing, client CRM pipelines, and scheduling queues',
+    keyTakeaways: [
+      'Small businesses gain speed because they can automate core workflows without legacy bureaucracy.',
+      'Automated lead capture, quotation drafting, and payment reminders directly boost monthly cash flow.',
+      'Focused tools tailored to real business pain points beat bloated all-in-one subscriptions.',
+    ],
+    sections: [
+      {
+        heading: 'Why Lean Teams Actually Adopt Automation Faster Than Giants',
+        paragraphs: [
+          'Large enterprises often spend months navigating committee approvals before testing a single workflow improvement. Ambitious small and mid-sized businesses have the opposite advantage: founders and managers see every customer delay firsthand and can deploy focused automation in weeks.',
+          'In 2026, speed of response frequently wins the deal. When a prospective buyer requests a quote at 8:00 PM, an automated workflow that logs the inquiry, prepares a tailored baseline estimate, and schedules a follow-up call outperforms competitors who reply three days later.',
+        ],
+      },
+      {
+        heading: 'Five Practical Automation Wins Within Immediate Reach',
+        paragraphs: [
+          'Small businesses do not need complex data science teams to see impact. Automating WhatsApp and web lead qualification, syncing invoices with inventory counts, sending courteous payment reminders, summarising client meeting notes, and tagging support requests immediately free owners to focus on strategy and relationships.',
+          'Crucially, automation also improves work-life sustainability for small teams, preventing after-hours admin backlogs and ensuring consistent professionalism even during peak commercial seasons.',
+        ],
+      },
+      {
+        heading: 'Keeping the Human Touch Front and Centre',
+        paragraphs: [
+          'The best small business automation stays invisible to the customer—handling paperwork behind the scenes so founders and staff show up prepared, attentive, and personal on every call and delivery.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Avoiding Subscription Bloat',
+      content:
+        'Before buying five disconnected software tools, map your core customer journey from inquiry to paid invoice. Integrating two clean systems reliably always beats managing a fragile web of overlapping apps.',
+    },
+    socialPrompt:
+      'Building a lean, fast-moving business? Follow our practical SME automation tips and case stories across Facebook, Instagram, and LinkedIn.',
+  },
+  {
+    slug: 'the-future-of-software-development-in-the-age-of-ai',
+    reportLabel: 'ENGINEERING TRENDS',
+    category: 'Full Stack',
+    secondaryCategories: ['AI Engineering'],
+    tags: ['Software Engineering', 'Platform Architecture', 'Developer Velocity'],
+    title: 'The Future of Software Development in the Age of AI',
+    subtitle:
+      'When code generation becomes abundant, architectural judgment, system security, and product clarity become the scarcest and most valuable skills in engineering.',
+    excerpt:
+      'An inside perspective on how senior software engineers, QA pipelines, and full stack architectures are evolving as AI-assisted development matures.',
+    date: 'December 12, 2026',
+    dateISO: '2026-12-12',
+    readMinutes: 6,
+    trending: true,
+    coverImage: '/assets/news/stock-future-software.jpg',
+    coverImageAlt: 'Senior software engineer writing production application architecture on a MacBook',
+    keyTakeaways: [
+      'AI accelerates boilerplate implementation, shifting engineering focus toward architecture and domain modelling.',
+      'Automated testing, static analysis, and code review rigour matter more than ever when code volume grows.',
+      'Clean modular APIs allow platforms to evolve rapidly without accumulating hidden technical debt.',
+    ],
+    sections: [
+      {
+        heading: 'From Typing Boilerplate to Architecting Resilient Systems',
+        paragraphs: [
+          'Software development has crossed an irreversible threshold. Modern engineering squads no longer spend half their sprint rewriting standard CRUD endpoints, form schemas, or repetitive unit test scaffolds by hand—AI-assisted workflows handle routine scaffolding in a fraction of the time.',
+          'Yet anyone who has shipped production software knows that writing lines of code was never the hardest part of the job. Defining clean data boundaries, preventing race conditions under peak load, designing intuitive user flows, and securing sensitive APIs remain deeply human architectural disciplines.',
+        ],
+      },
+      {
+        heading: 'Higher Velocity Demands Stronger Quality Gates',
+        paragraphs: [
+          'Faster code generation without disciplined verification can quietly double technical debt. Elite full stack teams pair accelerated development with stricter automated safeguards: end-to-end integration suites, type-safe contracts between frontend and backend, vulnerability scanning, and thoughtful peer architecture reviews.',
+          'Documentation and observability have also stepped forward. Automated telemetry ensures engineering leaders can verify how every release behaves for real users within minutes of deployment.',
+        ],
+      },
+      {
+        heading: 'What This Means for Businesses Commissioning Software',
+        paragraphs: [
+          'Organisations commissioning custom platforms in 2026 benefit from shorter time-to-market and tighter feedback loops—provided they partner with engineering teams that prize long-term maintainability, security, and business outcomes over quick prototypes.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Architecture Choices That Age Well',
+      content:
+        'Invest early in strict TypeScript contracts, clean database migrations, and decoupled service interfaces. Codebases with clear boundaries adapt effortlessly as new AI models and frontend frameworks arrive.',
+    },
+    socialPrompt:
+      'Interested in modern platform engineering and full stack best practices? Join our engineering community on LinkedIn, Facebook, and Instagram for fresh technical perspectives.',
+  },
+  {
+    slug: 'how-ai-is-transforming-digital-marketing-strategies',
+    reportLabel: 'GROWTH STRATEGY',
+    category: 'AI Engineering',
+    secondaryCategories: ['Company News'],
+    tags: ['Digital Marketing', 'Customer Intelligence', 'Personalisation'],
+    title: 'How AI Is Transforming Digital Marketing Strategies',
+    subtitle:
+      'Generic blast campaigns are losing ground fast—leading brands now pair real-time audience signals with AI-driven personalisation across search, social, and conversion funnels.',
+    excerpt:
+      'See how modern marketing teams turn fragmented campaign analytics into sharper creative testing, predictive audience targeting, and higher return on ad spend.',
+    date: 'December 10, 2026',
+    dateISO: '2026-12-10',
+    readMinutes: 5,
+    trending: false,
+    coverImage: '/assets/news/stock-digital-marketing.jpg',
+    coverImageAlt: 'Real-time digital marketing pageview growth and campaign analytics displayed on a mobile device beside a laptop',
+    keyTakeaways: [
+      'AI shifts marketing from guesswork demographics toward intent-based segmentation and micro-testing.',
+      'First-party CRM data fuels sharper retention campaigns and reduces wasted paid acquisition spend.',
+      'Creative authenticity remains essential—AI amplifies strategy, not generic brand noise.',
+    ],
+    sections: [
+      {
+        heading: 'Precision Over Volume in Crowded Digital Channels',
+        paragraphs: [
+          'Digital feeds are noisier than ever, and rising acquisition costs mean brands can no longer afford broad, untargeted ad spend. Artificial intelligence is transforming how marketing leaders interpret customer journeys—connecting search intent, landing page engagement, and CRM close rates in real time.',
+          'Instead of waiting until the end of a quarterly campaign to realise which message resonated, teams now spot high-converting creative angles within days and reallocate budgets automatically toward profitable segments.',
+        ],
+      },
+      {
+        heading: 'Optimising for Both Traditional Search and AI Discovery',
+        paragraphs: [
+          'Search behaviour itself has evolved. Prospective buyers increasingly ask detailed comparison questions rather than typing two-word keywords. Brands that structure clear, authoritative answers across product pages, research articles, and schema metadata earn visibility inside both search results and AI-generated recommendations.',
+          'Meanwhile, retention marketing gains quiet momentum through predictive lifecycle triggers—identifying when an existing customer is ready for an upgrade or needs proactive onboarding support.',
+        ],
+      },
+      {
+        heading: 'Keeping Brand Credibility Human and Distinct',
+        paragraphs: [
+          'While analytics and campaign orchestration benefit enormously from automation, audiences immediately recognise soulless, cookie-cutter copy. Winning brands use AI to uncover sharp audience insights while protecting original visual storytelling and genuine client proof.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Connect Marketing Analytics to Closed Revenue',
+      content:
+        'Clicks and impressions rarely tell the full story. Sync campaign attribution directly with CRM deal stages so AI optimisation models reward qualified leads rather than cheap low-intent traffic.',
+    },
+    socialPrompt:
+      'Follow Techzconsult on Instagram, Facebook, and LinkedIn for more ideas on combining digital intelligence, brand storytelling, and measurable conversion growth.',
+  },
+  {
+    slug: 'why-every-business-needs-an-ai-powered-digital-strategy',
+    reportLabel: 'EXECUTIVE BRIEF',
+    category: 'AI Engineering',
+    secondaryCategories: ['Full Stack'],
+    tags: ['Digital Strategy', 'Executive Roadmap', 'Scalable Growth'],
+    title: 'Why Every Business Needs an AI-Powered Digital Strategy',
+    subtitle:
+      'Adopting isolated tools without a unifying roadmap creates expensive silos—here is how executive teams align technology, people, and AI around durable business growth.',
+    excerpt:
+      'Why piecemeal tech purchases stall out and how an integrated AI-powered digital strategy connects customer experience, internal workflows, and team capability.',
+    date: 'December 08, 2026',
+    dateISO: '2026-12-08',
+    readMinutes: 6,
+    trending: true,
+    coverImage: 'fullstack',
+    coverImageAlt: 'Engineering leads reviewing integrated cloud architecture and digital transformation systems on an ultrawide studio display',
+    keyTakeaways: [
+      'A digital strategy aligns software platforms, AI workflows, and people training under shared KPIs.',
+      'Clean data foundations and unified APIs unlock compounding returns across every new initiative.',
+      'Leadership clarity and psychological safety determine whether teams truly adopt new digital tools.',
+    ],
+    sections: [
+      {
+        heading: 'Moving Beyond Disconnected Tools and Ad-Hoc Experiments',
+        paragraphs: [
+          'Over the past two years, countless businesses subscribed to standalone AI apps across different departments without an overarching blueprint. Marketing bought one platform, customer support tested another, and finance remained stuck reconciling everything manually in spreadsheets.',
+          'Without a coherent digital strategy, technology spend climbs while overall productivity barely moves. An AI-powered digital strategy resolves that fragmentation by anchoring every software decision around clear commercial priorities: faster customer delivery, leaner operating costs, and scalable data visibility.',
+        ],
+      },
+      {
+        heading: 'Three Pillars That Hold Modern Strategy Together',
+        paragraphs: [
+          'First comes resilient digital infrastructure—clean cloud applications, unified customer databases, and dependable APIs. Second is applied intelligence—embedding AI agents and analytics directly into existing decision loops rather than creating separate silos.',
+          'Third, and most overlooked, is human enablement. Through structured leadership development and workplace training, teams gain the confidence and psychological safety to improve workflows continuously instead of resisting change.',
+        ],
+      },
+      {
+        heading: 'Sequencing the Roadmap for Pragmatic Wins',
+        paragraphs: [
+          'Strategic transformation does not require an all-at-once overhaul. High-performing leadership teams prioritise a 90-day high-ROI foundation, prove measurable operational impact, and reinvest those gains into broader platform modernisation.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Audit Readiness Before Buying Tools',
+      content:
+        'Before signing any multi-year platform contract, review data quality, team skill readiness, and integration ownership. A clear architectural audit saves months of rework later.',
+    },
+    socialPrompt:
+      'Building your 2027 digital transformation roadmap? Connect with our advisory and engineering leaders on LinkedIn, Facebook, and Instagram.',
+  },
+  {
+    slug: 'generative-ai-is-changing-the-way-companies-create-content',
+    reportLabel: 'CONTENT SYSTEMS',
+    category: 'AI Engineering',
+    secondaryCategories: ['Corporate Training'],
+    tags: ['Generative AI', 'Content Systems', 'Brand Governance'],
+    title: 'Generative AI Is Changing the Way Companies Create Content',
+    subtitle:
+      'From multilingual product documentation to executive briefings, generative AI accelerates production velocity—yet editorial judgment and brand voice governance make the difference.',
+    excerpt:
+      'How modern organisations build structured, brand-safe content workflows that blend generative speed with human credibility and strategic oversight.',
+    date: 'December 06, 2026',
+    dateISO: '2026-12-06',
+    readMinutes: 5,
+    trending: false,
+    coverImage: 'techGenerativeStudio',
+    coverImageAlt: 'Dual-display content engineering workstation displaying structured editorial calendars, multilingual drafts, and media boards',
+    keyTakeaways: [
+      'Generative AI excels at turning technical notes, transcripts, and research into structured first drafts.',
+      'Style guides, fact-checking rules, and domain grounding prevent generic or inaccurate outputs.',
+      'Teams that train editors in AI collaboration produce deeper, more original thought leadership.',
+    ],
+    sections: [
+      {
+        heading: 'Accelerating Output Without Diluting Brand Authority',
+        paragraphs: [
+          'Every modern company operates partly as a publisher—producing proposals, onboarding manuals, knowledge-base guides, social updates, and industry insights across multiple regions and languages. Generative AI has dramatically shortened the distance between raw expertise and structured draft communication.',
+          'However, organisations that hand publication keys straight to unguided prompts quickly discover a hidden cost: generic phrasing that sounds identical to every competitor and erodes hard-won brand trust.',
+        ],
+      },
+      {
+        heading: 'Building Brand-Grounded Content Pipelines',
+        paragraphs: [
+          'Leading teams treat generative AI as a structured research and drafting partner anchored in proprietary brand assets. By feeding approved terminology, past client outcomes, product documentation, and tone rules into controlled workflows, companies maintain consistent clarity across sales decks and help centres.',
+          'Human editors then invest their saved hours where judgment counts most: sharpening narrative hooks, verifying technical accuracy, and incorporating authentic real-world lessons.',
+        ],
+      },
+      {
+        heading: 'Upskilling Teams for Responsible Creative Collaboration',
+        paragraphs: [
+          'Corporate training plays a central role here. When communication, HR, and commercial teams understand both the strengths and blind spots of generative tools, quality rises alongside speed across the entire enterprise.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Establish a Two-Step Editorial Check',
+      content:
+        'Require human sign-off on factual claims, customer figures, and brand tone before any AI-assisted piece goes live. Original examples and clear hooks remain your strongest differentiators.',
+    },
+    socialPrompt:
+      'Want to see how we craft authentic, high-clarity digital storytelling and brand experiences? Follow Techzconsult on Instagram, Facebook, and LinkedIn.',
+  },
+  {
+    slug: 'cybersecurity-in-2026-protecting-businesses-in-an-ai-driven-world',
+    reportLabel: 'SECURITY ADVISORY',
+    category: 'Full Stack',
+    secondaryCategories: ['AI Engineering'],
+    tags: ['Cybersecurity', 'Zero Trust', 'Enterprise Risk'],
+    title: 'Cybersecurity in 2026: Protecting Businesses in an AI-Driven World',
+    subtitle:
+      'As automated phishing, deepfake social engineering, and API probing accelerate, resilient companies pair Zero Trust architecture with vigilant workplace security culture.',
+    excerpt:
+      'Essential technical safeguards, AI governance boundaries, and employee readiness steps every business needs to stay protected in 2026.',
+    date: 'December 04, 2026',
+    dateISO: '2026-12-04',
+    readMinutes: 6,
+    trending: true,
+    coverImage: 'techCybersecuritySoc',
+    coverImageAlt: 'Enterprise Security Operations Center workstation monitoring firewall telemetry and Zero Trust endpoint inspection in front of server racks',
+    keyTakeaways: [
+      'AI-powered social engineering demands multi-factor verification and clear financial approval protocols.',
+      'Private VPC deployments and strict access controls keep proprietary business data out of public model training.',
+      'Zero Trust networking and automated vulnerability scanning shrink breach blast radius dramatically.',
+    ],
+    sections: [
+      {
+        heading: 'A Faster, Smarter Threat Landscape Requires Stronger Basics',
+        paragraphs: [
+          'Artificial intelligence has transformed cybersecurity on both sides of the perimeter. Threat actors now automate highly convincing spear-phishing messages, clone executive voices for urgent payment scams, and scan public cloud endpoints continuously for misconfigured permissions.',
+          'For growing businesses, security can no longer sit solely on an annual IT checklist. Protecting customer trust, intellectual property, and uninterrupted uptime requires continuous architectural defence paired with everyday team awareness.',
+        ],
+      },
+      {
+        heading: 'Securing Cloud Applications and Private AI Pipelines',
+        paragraphs: [
+          'Modern full stack and AI systems introduce distinct responsibilities: enforcing least-privilege role permissions, encrypting data in transit and at rest, isolating internal retrieval indexes inside private cloud boundaries, and validating every external API call against strict schemas.',
+          'Equally vital is shadow-AI governance. Giving teams approved, private enterprise workspaces stops sensitive client records or financial spreadsheets from being pasted into unvetted public tools.',
+        ],
+      },
+      {
+        heading: 'Culture as the First Line of Enterprise Defence',
+        paragraphs: [
+          'Even the strongest firewall weakens if employees fear admitting a suspicious click. Building a speak-up, psychologically safe workplace ensures anomalies are reported within minutes rather than hidden until damage spreads.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Three High-Priority Security Audits for Q1',
+      content:
+        'Verify hardware-backed MFA across all administrative accounts, audit API key storage so secrets never leak client-side, and run a tabletop simulation for executive impersonation fraud.',
+    },
+    socialPrompt:
+      'Security underpins every system we architect at Techzconsult. Stay informed on resilient engineering and enterprise governance across LinkedIn, Facebook, and Instagram.',
+  },
+  {
+    slug: 'from-traditional-websites-to-intelligent-digital-experiences',
+    reportLabel: 'EXPERIENCE DESIGN',
+    category: 'Full Stack',
+    secondaryCategories: ['AI Engineering'],
+    tags: ['Intelligent UX', 'Digital Platforms', 'Conversion Design'],
+    title: 'From Traditional Websites to Intelligent Digital Experiences',
+    subtitle:
+      'Modern buyers expect more than static brochures—they expect fast, intuitive digital environments that adapt to context, prove credibility immediately, and simplify next steps.',
+    excerpt:
+      'How forward-looking brands bridge design craft, full stack performance, and practical intelligence to turn everyday web traffic into lasting client relationships.',
+    date: 'December 02, 2026',
+    dateISO: '2026-12-02',
+    readMinutes: 5,
+    trending: false,
+    coverImage: '/assets/news/stock-intelligent-ux.jpg',
+    coverImageAlt: 'Synchronized multi-device digital experience workspace with laptop, tablet, and smartphone',
+    keyTakeaways: [
+      'Intelligent digital experiences combine clean editorial hierarchy with interactive clarity and zero clutter.',
+      'Guided discovery, instant proof dossiers, and frictionless inquiry flows outperform dense static pages.',
+      'Continuous measurement turns websites into evolving commercial engines rather than one-off launches.',
+    ],
+    sections: [
+      {
+        heading: 'Why Traditional Websites Struggle to Hold Attention',
+        paragraphs: [
+          'For decades, corporate websites were treated like printed brochures uploaded onto the internet: static hero banners, vague mission paragraphs, and generic contact forms buried in the footer. Today’s decision-makers evaluate dozens of options in minutes and leave immediately when clarity is missing.',
+          'Transitioning to an intelligent digital experience means designing every scroll around visitor questions—showing concrete capabilities, interactive service breakdowns, verified client outcomes, and clear next actions without forcing endless page hunting.',
+        ],
+      },
+      {
+        heading: 'Engineering Smoothness Beneath Visual Polish',
+        paragraphs: [
+          'True intelligence feels effortless. Instant page transitions, crisp typography, responsive mobile layouts, contextual search, and fast API-backed workflows work quietly beneath the surface so visitors stay focused on solving their business challenge.',
+          'Integrating back-office workflows directly—such as routing BPO staffing briefs or consultation bookings straight to specialist teams—ensures momentum continues seamlessly after a visitor clicks submit.',
+        ],
+      },
+      {
+        heading: 'Designing Platforms Built to Evolve With Your Business',
+        paragraphs: [
+          'The strongest digital platforms are never static monuments. Built on modular full stack architecture, they allow companies to publish insights, showcase new client milestones, and introduce intelligent customer touchpoints smoothly year after year.',
+        ],
+      },
+    ],
+    deeperUpdate: {
+      heading: 'Deeper Update: Audit Your First 10 Seconds',
+      content:
+        'Open your homepage on mobile and ask three questions: Can a first-time buyer immediately see what you solve, verify real proof, and take action in one tap? Fix friction there before adding new features.',
+    },
+    socialPrompt:
+      'Ready to turn your web presence into a high-performing digital experience? Follow our latest design launches and product stories on Facebook, Instagram, and LinkedIn.',
+  },
   {
     slug: 'techzconsult-10x-leadership-academy-partnership',
     reportLabel: 'STRATEGIC PARTNERSHIP',
@@ -119,8 +670,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     dateISO: '2026-11-29',
     readMinutes: 4,
     trending: true,
-    coverImage: '/assets/impact/leadership-10x.jpeg',
-    coverImageAlt: 'Techzconsult and 10X Leadership Academy corporate leadership facilitation session',
+    coverImage: '/assets/news/partnership-handshake.png',
+    coverImageAlt: 'Techzconsult and 10X Leadership Academy strategic partnership announcement handshake',
     keyTakeaways: [
       'Techzconsult and 10X Leadership Academy unite to deliver high-impact corporate training and business development programmes.',
       'Flagship offerings include Psychological Safety in the Workplace, Leadership Excellence, Emotional Intelligence, and Customer Excellence.',

@@ -262,10 +262,10 @@ export default function FullStackEngineeringPage() {
                       key={layer.id}
                       type="button"
                       onClick={() => setActiveLayerIdx(idx)}
-                      className={`text-left p-5 rounded-2xl border transition-all flex items-center justify-between gap-4 cursor-pointer ${
+                      className={`group text-left p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer ${
                         active
-                          ? 'bg-[#020b1f] text-white border-[#020b1f] shadow-lg'
-                          : 'bg-white text-[#0f172a] border-slate-200 hover:border-[#0044ff]/50'
+                          ? 'bg-[#020b1f] text-white border-[#020b1f] shadow-lg -translate-y-0.5'
+                          : 'bg-white text-[#0f172a] border-slate-200 hover:border-[#0044ff]/60 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(0,68,255,0.18)]'
                       }`}
                     >
                       <div className="flex items-center gap-4">
@@ -392,10 +392,10 @@ export default function FullStackEngineeringPage() {
                 return (
                   <div
                     key={card.title}
-                    className={`${card.span} rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all ${
+                    className={`${card.span} group rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${
                       card.dark
-                        ? 'bg-[#020b1f] text-white border border-[#0d2558]'
-                        : 'bg-[#f8fafc] text-[#0f172a] border border-slate-200/90 hover:border-[#0044ff]/40'
+                        ? 'bg-[#020b1f] text-white border border-[#0d2558] hover:border-[#00d4ff]/45 hover:shadow-[0_24px_50px_-20px_rgba(0,119,255,0.3)]'
+                        : 'bg-[#f8fafc] text-[#0f172a] border border-slate-200/90 hover:bg-white hover:border-[#0044ff]/50 hover:shadow-[0_24px_50px_-20px_rgba(0,68,255,0.18)]'
                     }`}
                   >
                     <div>

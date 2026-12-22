@@ -13,7 +13,7 @@ import {
   X,
   Menu,
   Code2,
-  Cpu,
+  Network,
   GraduationCap,
   Layers,
 } from 'lucide-react';
@@ -23,7 +23,7 @@ import { NEWS_ARTICLES, type NewsArticle } from '@/lib/news-data';
 
 function NavServiceIcon({ iconType }: { iconType: ServiceItem['iconType'] }) {
   if (iconType === 'code') return <Code2 className="w-4 h-4" />;
-  if (iconType === 'ai') return <Cpu className="w-4 h-4" />;
+  if (iconType === 'ai') return <Network className="w-4 h-4" />;
   if (iconType === 'training') return <GraduationCap className="w-4 h-4" />;
   return <Layers className="w-4 h-4" />;
 }
@@ -106,8 +106,8 @@ export default function SiteHeader() {
           >
             <Link
               href="/"
-              className={`py-2 transition-colors whitespace-nowrap shrink-0 ${
-                pathname === '/' ? 'text-[#0044ff]' : 'hover:text-[#0044ff]'
+              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0.5 after:h-[2px] after:bg-[#0044ff] after:transition-all after:duration-300 ${
+                pathname === '/' ? 'text-[#0044ff] after:w-full' : 'hover:text-[#0044ff] after:w-0 hover:after:w-full'
               }`}
             >
               Home
@@ -115,8 +115,8 @@ export default function SiteHeader() {
 
             <Link
               href="/who-we-are"
-              className={`py-2 transition-colors whitespace-nowrap shrink-0 ${
-                pathname === '/who-we-are' ? 'text-[#0044ff]' : 'hover:text-[#0044ff]'
+              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0.5 after:h-[2px] after:bg-[#0044ff] after:transition-all after:duration-300 ${
+                pathname === '/who-we-are' ? 'text-[#0044ff] after:w-full' : 'hover:text-[#0044ff] after:w-0 hover:after:w-full'
               }`}
             >
               Who We Are
@@ -164,10 +164,10 @@ export default function SiteHeader() {
                               key={service.slug}
                               href={service.href}
                               onClick={() => setSolutionsOpen(false)}
-                              className={`group flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl transition-colors duration-200 ${
+                              className={`group flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl transition-all duration-200 ${
                                 isActive
                                   ? 'bg-[#0b63f6]/25 text-white'
-                                  : 'text-slate-200 hover:bg-white/[0.07] hover:text-white'
+                                  : 'text-slate-200 hover:bg-white/[0.08] hover:text-white hover:translate-x-0.5'
                               }`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
@@ -197,8 +197,8 @@ export default function SiteHeader() {
 
             <Link
               href="/news"
-              className={`py-2 transition-colors whitespace-nowrap shrink-0 ${
-                pathname?.startsWith('/news') ? 'text-[#0044ff]' : 'hover:text-[#0044ff]'
+              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0.5 after:h-[2px] after:bg-[#0044ff] after:transition-all after:duration-300 ${
+                pathname?.startsWith('/news') ? 'text-[#0044ff] after:w-full' : 'hover:text-[#0044ff] after:w-0 hover:after:w-full'
               }`}
             >
               News
@@ -206,8 +206,8 @@ export default function SiteHeader() {
 
             <Link
               href="/contact"
-              className={`py-2 transition-colors whitespace-nowrap shrink-0 ${
-                pathname === '/contact' ? 'text-[#0044ff]' : 'hover:text-[#0044ff]'
+              className={`relative py-2 transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0.5 after:h-[2px] after:bg-[#0044ff] after:transition-all after:duration-300 ${
+                pathname === '/contact' ? 'text-[#0044ff] after:w-full' : 'hover:text-[#0044ff] after:w-0 hover:after:w-full'
               }`}
             >
               Contact
@@ -220,17 +220,17 @@ export default function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search Techzconsult"
-              className="p-2.5 text-slate-700 hover:text-[#0044ff] transition-colors rounded-full hover:bg-slate-100 cursor-pointer"
+              className="p-2.5 text-slate-700 hover:text-[#0044ff] hover:scale-105 transition-all rounded-full hover:bg-slate-100 cursor-pointer"
             >
               <Search className="w-[19px] h-[19px] stroke-[2]" />
             </button>
 
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full text-[13.5px] font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 active:scale-[0.98] transition-all shadow-[0_8px_22px_-6px_rgba(200,147,26,0.55)] whitespace-nowrap shrink-0 cursor-pointer"
+              className="group hidden sm:inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full text-[13.5px] font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(200,147,26,0.65)] active:scale-[0.98] transition-all duration-300 shadow-[0_8px_22px_-6px_rgba(200,147,26,0.55)] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Get in Touch</span>
-              <ArrowUpRight className="w-4 h-4 stroke-[2.3]" />
+              <ArrowUpRight className="w-4 h-4 stroke-[2.3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
 
             {/* Mobile Hamburger Toggle */}

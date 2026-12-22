@@ -71,16 +71,16 @@ export default function TestimonialsSection() {
           {CLIENT_TESTIMONIALS.map((item) => (
             <article
               key={item.index}
-              className="bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between hover:border-[#0044ff]/35 hover:shadow-[0_18px_42px_-24px_rgba(2,11,31,0.16)] transition-all duration-300"
+              className="group bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between hover:-translate-y-1.5 hover:border-[#0044ff]/50 hover:shadow-[0_24px_50px_-22px_rgba(0,68,255,0.22)] transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-500">
                     <span className="font-bold text-[#0044ff] tabular-nums">{item.index}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{item.practice}</span>
+                    <span className="group-hover:text-[#091326] transition-colors">{item.practice}</span>
                   </div>
-                  <Quote className="w-5 h-5 text-slate-300 shrink-0" aria-hidden="true" />
+                  <Quote className="w-5 h-5 text-slate-300 group-hover:text-[#0044ff] group-hover:scale-110 transition-all duration-300 shrink-0" aria-hidden="true" />
                 </div>
 
                 <blockquote className="font-body text-[16px] sm:text-[17.5px] leading-[1.7] text-[#1e293b] mb-8">
@@ -88,9 +88,9 @@ export default function TestimonialsSection() {
                 </blockquote>
               </div>
 
-              <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
+              <div className="pt-6 border-t border-slate-100 group-hover:border-blue-100 transition-colors flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-[15px] font-bold text-[#091326]">{item.author}</p>
+                  <p className="text-[15px] font-bold text-[#091326] group-hover:text-[#0044ff] transition-colors">{item.author}</p>
                   <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5">{item.role}</p>
                 </div>
               </div>

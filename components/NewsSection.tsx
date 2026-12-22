@@ -16,6 +16,10 @@ import {
   RotateCcw,
   CheckCircle2,
   X,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Tag,
 } from 'lucide-react';
 import {
   NEWS_ARTICLES,
@@ -71,7 +75,8 @@ export default function NewsSection({
       if (trendingOnly && !article.trending) return false;
       if (q) {
         const secondaryText = article.secondaryCategories?.join(' ') ?? '';
-        const hay = `${article.title} ${article.subtitle} ${article.excerpt} ${article.category} ${secondaryText} ${article.reportLabel}`.toLowerCase();
+        const tagsText = article.tags?.join(' ') ?? '';
+        const hay = `${article.title} ${article.subtitle} ${article.excerpt} ${article.category} ${secondaryText} ${tagsText} ${article.reportLabel}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -92,7 +97,7 @@ export default function NewsSection({
   const isFiltered =
     selectedCategory !== 'All' || searchQuery.trim() !== '' || trendingOnly;
   const displayedArticles =
-    isFullPage || isFiltered ? filteredArticles : filteredArticles.slice(0, 8);
+    isFullPage || isFiltered ? filteredArticles : filteredArticles.slice(0, 12);
   const expandedArticle: NewsArticle | undefined = displayedArticles.find(
     (a) => a.slug === expandedSlug
   );
@@ -260,16 +265,16 @@ export default function NewsSection({
                   <article
                     key={article.slug}
                     onClick={() => setExpandedSlug(isExpanded ? null : article.slug)}
-                    className={`group flex flex-col justify-between overflow-hidden border transition-all duration-300 cursor-pointer ${
+                    className={`group flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 cursor-pointer ${
                       isExpanded
-                        ? 'bg-[#f0f6ff] border-[#0b63f6] ring-1 ring-[#0b63f6]/40 shadow-[0_18px_40px_-16px_rgba(11,99,246,0.22)]'
-                        : 'bg-white border-slate-200 hover:border-[#0b63f6]/70 hover:shadow-[0_18px_36px_-18px_rgba(8,18,38,0.16)]'
+                        ? 'bg-[#f0f6ff] border-[#0b63f6] ring-1 ring-[#0b63f6]/40 shadow-[0_22px_48px_-16px_rgba(11,99,246,0.25)] -translate-y-1'
+                        : 'bg-white border-slate-200 hover:-translate-y-1.5 hover:border-[#0b63f6]/75 hover:shadow-[0_24px_48px_-18px_rgba(11,99,246,0.2)]'
                     }`}
                   >
                     {/* UPPER SECTION: Text */}
-                    <div className="p-6 sm:p-7 flex flex-col justify-between min-h-[240px]">
+                    <div className="p-6 sm:p-7 flex flex-col justify-between min-h-[268px]">
                       <div>
-                        <div className="flex items-center justify-between gap-2 mb-4">
+                        <div className="flex items-center justify-between gap-2 mb-3.5">
                           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b63f6]">
                             {article.reportLabel}
                           </span>
@@ -281,19 +286,30 @@ export default function NewsSection({
                           )}
                         </div>
 
-                        <h3 className="text-xl font-semibold text-[#081226] leading-[1.3] tracking-[-0.01em] group-hover:text-[#0b63f6] transition-colors mb-4">
+                        <h3 className="text-[18.5px] font-semibold text-[#081226] leading-[1.3] tracking-[-0.01em] group-hover:text-[#0b63f6] transition-colors mb-2.5">
                           {article.title}
                         </h3>
+
+                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-2 mb-3">
+                          {article.excerpt || article.subtitle}
+                        </p>
+
+                        {article.tags && article.tags.length > 0 && (
+                          <p className="text-[11px] font-medium text-slate-500 truncate mb-3">
+                            <span className="text-[#0b63f6] font-semibold">Tags:</span>{' '}
+                            {article.tags.join(' · ')}
+                          </p>
+                        )}
                       </div>
 
-                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                      <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                         <span className="truncate">
                           {article.secondaryCategories?.length
                             ? `${article.category} · ${article.secondaryCategories[0]}`
                             : `${article.category} · ${article.readMinutes} min read`}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[#081226] font-semibold shrink-0 ml-2">
-                          <span>{isExpanded ? 'Less' : 'Expand'}</span>
+                        <span className="inline-flex items-center gap-1 text-[#081226] group-hover:text-[#0b63f6] font-semibold shrink-0 ml-2 transition-colors">
+                          <span>{isExpanded ? 'Less' : 'Preview'}</span>
                           {isExpanded ? (
                             <ChevronUp className="w-3.5 h-3.5 text-[#b47d0f]" />
                           ) : (
@@ -372,11 +388,20 @@ export default function NewsSection({
                         <h3 className="text-2xl sm:text-3xl font-bold text-[#081226] leading-snug mb-3">
                           {expandedArticle.title}
                         </h3>
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                          {expandedArticle.excerpt || expandedArticle.subtitle}
+                        <p className="text-sm sm:text-base text-slate-700 font-medium leading-relaxed mb-5">
+                          {expandedArticle.subtitle || expandedArticle.excerpt}
                         </p>
 
-                        <div className="space-y-2.5 mb-8">
+                        {expandedArticle.tags && expandedArticle.tags.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-6">
+                            <Tag className="w-3.5 h-3.5 text-[#0b63f6]" />
+                            <span className="font-semibold text-[#081226]">
+                              {expandedArticle.tags.join(' · ')}
+                            </span>
+                          </div>
+                        )}
+
+                        <div className="space-y-2.5 mb-6">
                           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b47d0f]">
                             Key Takeaways
                           </p>
@@ -390,22 +415,59 @@ export default function NewsSection({
                             </div>
                           ))}
                         </div>
+
+                        {expandedArticle.deeperUpdate && (
+                          <div className="p-4 rounded-xl bg-white border border-slate-200/90 mb-6">
+                            <p className="text-xs font-bold text-[#081226] mb-1">
+                              {expandedArticle.deeperUpdate.heading}
+                            </p>
+                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                              {expandedArticle.deeperUpdate.content}
+                            </p>
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-200">
-                        <div className="text-xs text-slate-500">
-                          <span className="text-[#081226] font-semibold">
-                            {expandedArticle.category}
-                          </span>{' '}
-                          · {expandedArticle.date}
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                          <span className="font-semibold text-[#081226]">Follow:</span>
+                          <a
+                            href="https://www.facebook.com/techzconsult"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 hover:text-[#0b63f6] transition-colors font-medium"
+                          >
+                            <Facebook className="w-3.5 h-3.5" />
+                            <span>Facebook</span>
+                          </a>
+                          <span aria-hidden="true">·</span>
+                          <a
+                            href="https://www.instagram.com/techzconsult/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 hover:text-[#0b63f6] transition-colors font-medium"
+                          >
+                            <Instagram className="w-3.5 h-3.5" />
+                            <span>Instagram</span>
+                          </a>
+                          <span aria-hidden="true">·</span>
+                          <a
+                            href="https://www.linkedin.com/company/techzconsult"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 hover:text-[#0b63f6] transition-colors font-medium"
+                          >
+                            <Linkedin className="w-3.5 h-3.5" />
+                            <span>LinkedIn</span>
+                          </a>
                         </div>
 
                         <Link
                           href={`/news/${expandedArticle.slug}`}
-                          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 transition-all shadow-[0_8px_24px_-6px_rgba(200,147,26,0.45)]"
+                          className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 hover:-translate-y-0.5 transition-all shadow-[0_8px_24px_-6px_rgba(200,147,26,0.45)]"
                         >
-                          <span>Read Full Article Page</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <span>Read Full Article</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </div>
                     </div>

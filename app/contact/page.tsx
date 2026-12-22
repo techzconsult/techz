@@ -165,35 +165,46 @@ export default function ContactPage() {
                     <span className="font-semibold text-slate-900">{formState.phone}</span> shortly.
                   </p>
                   <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+                    <a
+                      href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
+                        `Inquiry from ${formState.fullName} (${formState.email})`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${formState.fullName}\nEmail: ${formState.email}\nPhone: ${formState.phone}\n\nMessage:\n${formState.message}`
+                      )}`}
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 transition-all shadow-md"
+                    >
+                      <span>Send Directly via Email (info@techzconsult.com)</span>
+                    </a>
                     <button
                       type="button"
                       onClick={() => {
                         setFormState({ fullName: '', email: '', phone: '', message: '' });
                         setSubmitted(false);
                       }}
-                      className="px-6 py-3 rounded-full text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a]/20 via-[#e5b53b]/25 to-[#f4d26d]/20 backdrop-blur-md border border-[#c8931a]/55 hover:bg-[#e5b53b]/35 transition-all cursor-pointer"
+                      className="px-6 py-3.5 rounded-full text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer"
                     >
                       Send Another Message
                     </button>
-                    <Link
-                      href="/"
-                      className="px-6 py-3 rounded-full text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 transition-all"
-                    >
-                      Back to Home Page
-                    </Link>
                   </div>
                 </div>
               ) : (
                 <>
                   <div className="mb-8">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0055ff] mb-2">
-                      CONTACT US
+                      GET IN TOUCH · INFO@TECHZCONSULT.COM
                     </p>
                     <h2 className="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">
                       Send Us a Message
                     </h2>
                     <p className="text-sm sm:text-base text-slate-600 mt-1.5">
-                      Fill out the form below and our team will get back to you promptly.
+                      All messages submitted through this form are routed directly to{' '}
+                      <a
+                        href={`mailto:${CONTACT_INFO.email}`}
+                        className="font-semibold text-[#0044ff] hover:underline"
+                      >
+                        {CONTACT_INFO.email}
+                      </a>
+                      .
                     </p>
                   </div>
 

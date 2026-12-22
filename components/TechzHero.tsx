@@ -9,7 +9,7 @@ import {
   ArrowRight,
   Calendar,
   Code2,
-  Cpu,
+  Network,
   GraduationCap,
   Layers,
   X,
@@ -98,14 +98,7 @@ function ServiceIcon({
     return <Code2 className={`${className} stroke-[2]`} />;
   }
   if (iconType === 'ai') {
-    return (
-      <div className="relative flex items-center justify-center">
-        <Cpu className={`${className} stroke-[1.75]`} />
-        <span className="absolute text-[9px] font-extrabold bg-white px-0.5 text-[#0033ff] tracking-tighter">
-          Ai
-        </span>
-      </div>
-    );
+    return <Network className={`${className} stroke-[1.85]`} />;
   }
   if (iconType === 'training') {
     return <GraduationCap className={`${className} stroke-[1.85]`} />;
@@ -195,16 +188,16 @@ export default function TechzHero() {
                       onClick={() =>
                         setSelectedPillar(isSelected ? null : pillar)
                       }
-                      className={`group text-left flex flex-col items-start py-2 transition-all cursor-pointer ${
+                      className={`group text-left flex flex-col items-start py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50/55 cursor-pointer ${
                         index === 0
-                          ? 'pr-4 sm:pr-6'
+                          ? 'pr-4 sm:pr-5 pl-2'
                           : index === SERVICES_LIST.length - 1
-                          ? 'pl-4 sm:pl-6 border-l border-slate-300'
+                          ? 'pl-4 sm:pl-6 pr-2 border-l border-slate-300'
                           : 'px-4 sm:px-6 border-l border-slate-300'
                       } ${index >= 2 ? 'mt-6 sm:mt-0' : ''}`}
                     >
                       <div
-                        className={`mb-3.5 h-11 flex items-center group-hover:scale-105 transition-transform ${
+                        className={`mb-3.5 h-11 flex items-center group-hover:scale-110 transition-transform duration-300 ${
                           pillar.iconType === 'training' ? 'text-[#00b4ff]' : 'text-[#0033ff]'
                         }`}
                       >
@@ -288,17 +281,17 @@ export default function TechzHero() {
               >
                 <a
                   href="#about"
-                  className="inline-flex items-center justify-center gap-3 px-7 sm:px-8 py-4 rounded-full text-[15.5px] sm:text-[16.5px] font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 active:scale-[0.99] transition-all shadow-[0_12px_28px_-6px_rgba(200,147,26,0.55)] whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center justify-center gap-3 px-7 sm:px-8 py-4 rounded-full text-[15.5px] sm:text-[16.5px] font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-6px_rgba(200,147,26,0.65)] active:scale-[0.99] transition-all duration-300 shadow-[0_12px_28px_-6px_rgba(200,147,26,0.55)] whitespace-nowrap shrink-0"
                 >
                   <span>Explore Our Solutions</span>
-                  <ArrowRight className="w-5 h-5 stroke-[2.3]" />
+                  <ArrowRight className="w-5 h-5 stroke-[2.3] group-hover:translate-x-1 transition-transform" />
                 </a>
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-3 px-7 sm:px-8 py-4 rounded-full text-[15.5px] sm:text-[16.5px] font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a]/15 via-[#e5b53b]/20 to-[#f4d26d]/15 backdrop-blur-md border border-[#c8931a]/60 hover:bg-[#e5b53b]/30 active:scale-[0.99] transition-all shadow-[0_8px_20px_-8px_rgba(200,147,26,0.3)] whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center justify-center gap-3 px-7 sm:px-8 py-4 rounded-full text-[15.5px] sm:text-[16.5px] font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a]/15 via-[#e5b53b]/20 to-[#f4d26d]/15 backdrop-blur-md border border-[#c8931a]/60 hover:bg-[#e5b53b]/30 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(200,147,26,0.45)] active:scale-[0.99] transition-all duration-300 shadow-[0_8px_20px_-8px_rgba(200,147,26,0.3)] whitespace-nowrap shrink-0"
                 >
-                  <Calendar className="w-5 h-5 text-[#b47d0f] stroke-[2.2]" />
+                  <Calendar className="w-5 h-5 text-[#b47d0f] stroke-[2.2] group-hover:scale-110 transition-transform" />
                   <span>Talk to Our Experts</span>
                 </Link>
               </motion.div>
@@ -334,12 +327,12 @@ export default function TechzHero() {
         >
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20 py-10 sm:py-12">
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200/90">
-              <div className="flex items-center gap-6 sm:gap-8 pb-8 md:pb-0 md:pr-12">
-                <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 text-[#0044ff] flex items-center justify-center shrink-0 shadow-[0_6px_18px_-10px_rgba(2,11,31,0.14)]">
+              <div className="group flex items-center gap-6 sm:gap-8 pb-8 md:pb-0 md:pr-12">
+                <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 text-[#0044ff] group-hover:bg-[#0044ff] group-hover:text-white group-hover:border-[#0044ff] group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0 shadow-[0_6px_18px_-10px_rgba(2,11,31,0.14)]">
                   <Briefcase className="w-5 h-5 stroke-[2]" />
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                  <span className="text-4xl sm:text-5xl font-extrabold text-[#091326] tabular-nums tracking-[-0.03em] leading-none">
+                  <span className="text-4xl sm:text-5xl font-extrabold text-[#091326] group-hover:text-[#0044ff] transition-colors tabular-nums tracking-[-0.03em] leading-none">
                     100+
                   </span>
                   <div>
@@ -353,12 +346,12 @@ export default function TechzHero() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-6 sm:gap-8 pt-8 md:pt-0 md:pl-12">
-                <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 text-[#0044ff] flex items-center justify-center shrink-0 shadow-[0_6px_18px_-10px_rgba(2,11,31,0.14)]">
+              <div className="group flex items-center gap-6 sm:gap-8 pt-8 md:pt-0 md:pl-12">
+                <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 text-[#0044ff] group-hover:bg-[#0044ff] group-hover:text-white group-hover:border-[#0044ff] group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0 shadow-[0_6px_18px_-10px_rgba(2,11,31,0.14)]">
                   <Globe2 className="w-5 h-5 stroke-[2]" />
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                  <span className="text-4xl sm:text-5xl font-extrabold text-[#0044ff] tabular-nums tracking-[-0.03em] leading-none">
+                  <span className="text-4xl sm:text-5xl font-extrabold text-[#0044ff] group-hover:scale-105 transition-transform origin-left tabular-nums tracking-[-0.03em] leading-none">
                     7
                   </span>
                   <div>
@@ -465,11 +458,11 @@ export default function TechzHero() {
                 return (
                   <div
                     key={service.slug}
-                    className="group bg-white rounded-[28px] p-8 sm:p-9 shadow-[0_20px_50px_-22px_rgba(2,11,31,0.12)] border border-slate-200/70 hover:border-[#0044ff]/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                    className="group bg-white rounded-[28px] p-8 sm:p-9 shadow-[0_20px_50px_-22px_rgba(2,11,31,0.12)] border border-slate-200/70 hover:border-[#0044ff]/45 hover:-translate-y-2 hover:shadow-[0_28px_60px_-20px_rgba(0,68,255,0.22)] transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       {/* Large Bold Number in Techzconsult Blue */}
-                      <p className="text-4xl sm:text-[44px] font-bold text-[#0033cc] tabular-nums tracking-tight leading-none mb-5">
+                      <p className="text-4xl sm:text-[44px] font-bold text-[#0033cc] group-hover:text-[#0055ff] transition-colors tabular-nums tracking-tight leading-none mb-5">
                         {service.number}
                       </p>
 
@@ -479,7 +472,7 @@ export default function TechzHero() {
                       </p>
 
                       {/* Bold Card Heading */}
-                      <h3 className="text-2xl font-bold text-[#020b1f] leading-[1.22] tracking-[-0.015em] mb-4">
+                      <h3 className="text-2xl font-bold text-[#020b1f] group-hover:text-[#0044ff] transition-colors leading-[1.22] tracking-[-0.015em] mb-4">
                         {meta.pillarTitle}
                       </h3>
 
@@ -493,10 +486,10 @@ export default function TechzHero() {
                     <div className="pt-2">
                       <Link
                         href={service.href}
-                        className="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] hover:brightness-105 active:scale-[0.99] transition-all shadow-[0_8px_20px_-6px_rgba(200,147,26,0.45)]"
+                        className="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full text-xs sm:text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] hover:brightness-105 group-hover:shadow-[0_12px_26px_-6px_rgba(200,147,26,0.6)] active:scale-[0.99] transition-all duration-300 shadow-[0_8px_20px_-6px_rgba(200,147,26,0.45)]"
                       >
                         <span>Explore {service.titleLines[0]}</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </Link>
                     </div>
                   </div>
@@ -532,12 +525,12 @@ export default function TechzHero() {
                 </p>
 
                 <div className="relative pt-2 pb-8 sm:pb-12 pr-0 sm:pr-12">
-                  <div className="relative w-full sm:w-[88%] aspect-[4/3.6] rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 bg-[#020b1f]">
+                  <div className="group relative w-full sm:w-[88%] aspect-[4/3.6] rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 bg-[#020b1f]">
                     <Image
                       src={INNOVATION_HUB_IMAGE}
                       alt="Techzconsult Global Innovation Headquarters at twilight"
                       fill
-                      className="object-cover"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#020b1f]/85 via-[#020b1f]/25 to-transparent" />
@@ -549,7 +542,7 @@ export default function TechzHero() {
                     </div>
                   </div>
 
-                  <div className="mt-6 sm:mt-0 sm:absolute sm:bottom-0 sm:right-0 sm:w-[260px] bg-white rounded-3xl p-6 shadow-[0_20px_50px_rgba(15,23,42,0.14)] border border-slate-200/90">
+                  <div className="mt-6 sm:mt-0 sm:absolute sm:bottom-0 sm:right-0 sm:w-[260px] bg-white rounded-3xl p-6 shadow-[0_20px_50px_rgba(15,23,42,0.14)] hover:-translate-y-1.5 hover:shadow-[0_26px_60px_rgba(0,68,255,0.18)] border border-slate-200/90 hover:border-[#0044ff]/40 transition-all duration-300">
                     <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0044ff] flex items-center justify-center mb-4">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
@@ -571,12 +564,14 @@ export default function TechzHero() {
                     <div
                       key={step.number}
                       onClick={() => setActiveProcessStep(index)}
-                      className="group py-7 sm:py-8 flex items-center justify-between gap-6 cursor-pointer transition-colors"
+                      className={`group py-7 sm:py-8 px-4 -mx-4 rounded-2xl flex items-center justify-between gap-6 cursor-pointer transition-all duration-300 ${
+                        isActive ? 'bg-blue-50/45' : 'hover:bg-slate-50/90'
+                      }`}
                     >
                       <div className="flex items-start gap-6 sm:gap-10">
                         <span
                           className={`text-xl sm:text-2xl font-bold tabular-nums transition-colors ${
-                            isActive ? 'text-[#0044ff]' : 'text-slate-300 group-hover:text-slate-400'
+                            isActive ? 'text-[#0044ff]' : 'text-slate-300 group-hover:text-[#0044ff]/70'
                           }`}
                         >
                           {step.number}
@@ -604,13 +599,13 @@ export default function TechzHero() {
                           e.stopPropagation();
                           setActiveProcessStep(index);
                         }}
-                        className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+                        className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer ${
                           isActive
-                            ? 'bg-[#0055ff] text-white shadow-[0_6px_20px_rgba(0,85,255,0.35)]'
-                            : 'bg-[#0f172a] text-white group-hover:bg-[#0055ff]'
+                            ? 'bg-[#0055ff] text-white shadow-[0_6px_20px_rgba(0,85,255,0.35)] scale-105'
+                            : 'bg-[#0f172a] text-white group-hover:bg-[#0055ff] group-hover:scale-105'
                         }`}
                       >
-                        <ArrowUpRight className="w-5 h-5 stroke-[2]" />
+                        <ArrowUpRight className="w-5 h-5 stroke-[2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </button>
                     </div>
                   );

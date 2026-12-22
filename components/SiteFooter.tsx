@@ -108,7 +108,7 @@ export default function SiteFooter() {
           <ul className="space-y-3.5 text-sm text-slate-300">
             {SERVICES_LIST.map((service) => (
               <li key={service.slug}>
-                <Link href={service.href} className="hover:text-[#f4d26d] transition-colors">
+                <Link href={service.href} className="inline-block hover:text-[#f4d26d] hover:translate-x-1 transition-all duration-200">
                   {service.title}
                 </Link>
               </li>
@@ -122,32 +122,32 @@ export default function SiteFooter() {
           </p>
           <ul className="space-y-3.5 text-sm text-slate-300">
             <li>
-              <Link href="/" className="hover:text-[#f4d26d] transition-colors">
+              <Link href="/" className="inline-block hover:text-[#f4d26d] hover:translate-x-1 transition-all duration-200">
                 Home
               </Link>
             </li>
             <li>
-              <Link href="/who-we-are" className="hover:text-[#f4d26d] transition-colors">
+              <Link href="/who-we-are" className="inline-block hover:text-[#f4d26d] hover:translate-x-1 transition-all duration-200">
                 Who We Are
               </Link>
             </li>
             <li>
-              <Link href="/news" className="hover:text-[#f4d26d] transition-colors">
+              <Link href="/news" className="inline-block hover:text-[#f4d26d] hover:translate-x-1 transition-all duration-200">
                 News &amp; Insights
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-[#f4d26d] transition-colors">
+              <Link href="/contact" className="inline-block hover:text-[#f4d26d] hover:translate-x-1 transition-all duration-200">
                 Contact Us
               </Link>
             </li>
             <li className="pt-2 border-t border-white/10">
-              <Link href="/privacy-policy" className="hover:text-[#f4d26d] transition-colors">
+              <Link href="/privacy-policy" className="inline-block hover:text-[#f4d26d] hover:translate-x-1 transition-all duration-200">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link href="/terms-and-conditions" className="hover:text-[#f4d26d] transition-colors">
+              <Link href="/terms-and-conditions" className="inline-block hover:text-[#f4d26d] hover:translate-x-1 transition-all duration-200">
                 Terms &amp; Conditions
               </Link>
             </li>
@@ -211,9 +211,9 @@ export default function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Follow Techzconsult on ${social.name}`}
-                      className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/[0.04] border border-white/12 text-slate-200 hover:bg-white/[0.1] hover:border-[#38bdf8]/50 hover:text-white transition-all text-xs font-semibold"
+                      className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/[0.04] border border-white/12 text-slate-200 hover:bg-white/[0.12] hover:border-[#38bdf8]/60 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-8px_rgba(56,189,248,0.35)] hover:text-white transition-all duration-300 text-xs font-semibold"
                     >
-                      <Icon className="w-4 h-4 text-slate-300 group-hover:text-[#38bdf8] transition-colors" />
+                      <Icon className="w-4 h-4 text-slate-300 group-hover:text-[#38bdf8] group-hover:scale-110 transition-all" />
                       <span>{social.name}</span>
                     </a>
                   );

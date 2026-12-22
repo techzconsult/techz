@@ -18,7 +18,7 @@ import {
   MapPin,
   Send,
   ShieldCheck,
-  Sparkles,
+  HeartHandshake,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -272,14 +272,17 @@ export default function BusinessProcessOutsourcingPage() {
                 {
                   title: 'Cultural Alignment',
                   detail: 'Professionals trained to integrate cleanly with your brand and communication standards.',
-                  icon: Sparkles,
+                  icon: HeartHandshake,
                 },
               ].map((pillar) => {
                 const Icon = pillar.icon;
                 return (
-                  <div key={pillar.title} className="space-y-2">
+                  <div
+                    key={pillar.title}
+                    className="group space-y-2 p-4 -m-4 rounded-2xl hover:bg-white/[0.04] transition-all duration-300"
+                  >
                     <div className="flex items-center gap-2.5 text-[#f4d26d]">
-                      <Icon className="w-5 h-5" />
+                      <Icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
                       <h2 className="text-base font-semibold text-white">{pillar.title}</h2>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
@@ -322,10 +325,10 @@ export default function BusinessProcessOutsourcingPage() {
                     key={domain.id}
                     type="button"
                     onClick={() => setActiveDomainIdx(idx)}
-                    className={`text-left p-5 rounded-2xl border transition-all cursor-pointer flex items-center gap-4 ${
+                    className={`group text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center gap-4 ${
                       active
-                        ? 'bg-[#020b1f] text-white border-[#020b1f] shadow-lg'
-                        : 'bg-[#f8fafc] text-[#081226] border-slate-200 hover:border-[#0044ff]/60 hover:bg-white'
+                        ? 'bg-[#020b1f] text-white border-[#020b1f] shadow-lg -translate-y-0.5'
+                        : 'bg-[#f8fafc] text-[#081226] border-slate-200 hover:border-[#0044ff]/60 hover:bg-white hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(0,68,255,0.2)]'
                     }`}
                   >
                     <span
