@@ -116,7 +116,7 @@ export default function WhoWeArePage() {
         <section className="w-full bg-[#f4f7fc] py-20 sm:py-24 border-b border-slate-200/80">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm hover:-translate-y-1 hover:border-[#0044ff]/40 hover:shadow-[0_24px_48px_-20px_rgba(0,68,255,0.18)] transition-all duration-300">
+              <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm">
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0044ff] flex items-center justify-center mb-6">
                   <Target className="w-6 h-6" />
                 </div>
@@ -131,7 +131,7 @@ export default function WhoWeArePage() {
                 </p>
               </div>
 
-              <div className="bg-[#020b1f] text-white rounded-3xl p-8 sm:p-12 border border-[#0d2558] shadow-sm hover:-translate-y-1 hover:border-[#00d4ff]/40 hover:shadow-[0_24px_48px_-20px_rgba(0,212,255,0.22)] transition-all duration-300">
+              <div className="bg-[#020b1f] text-white rounded-3xl p-8 sm:p-12 border border-[#0d2558] shadow-sm">
                 <div className="w-12 h-12 rounded-2xl bg-[#0b63f6]/25 text-[#00d4ff] flex items-center justify-center mb-6">
                   <Globe className="w-6 h-6" />
                 </div>
@@ -165,13 +165,13 @@ export default function WhoWeArePage() {
               {CORE_VALUES.map((val) => (
                 <div
                   key={val.number}
-                  className="group p-8 rounded-3xl bg-[#f8fafc] border border-slate-200/90 hover:bg-white hover:border-[#0044ff]/45 hover:-translate-y-1.5 hover:shadow-[0_20px_44px_-18px_rgba(0,68,255,0.18)] transition-all duration-300 flex flex-col justify-between"
+                  className="p-8 rounded-3xl bg-[#f8fafc] border border-slate-200/90 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-4xl font-bold text-[#0033cc] group-hover:text-[#0055ff] transition-colors tabular-nums block mb-4">
+                    <span className="text-4xl font-bold text-[#0033cc] tabular-nums block mb-4">
                       {val.number}
                     </span>
-                    <h3 className="text-xl font-bold text-[#0f172a] group-hover:text-[#0044ff] transition-colors mb-3">{val.title}</h3>
+                    <h3 className="text-xl font-bold text-[#0f172a] mb-3">{val.title}</h3>
                     <p className="text-sm text-slate-600 leading-relaxed">{val.description}</p>
                   </div>
                 </div>
@@ -208,7 +208,7 @@ export default function WhoWeArePage() {
                     <Link
                       key={service.slug}
                       href={service.href}
-                      className="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#0044ff] hover:translate-x-1 hover:shadow-[0_12px_28px_-14px_rgba(0,68,255,0.2)] transition-all duration-300 group"
+                      className="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#0044ff] transition-all group"
                     >
                       <div className="flex items-center gap-3">
                         <CheckCircle2 className="w-5 h-5 text-[#0044ff] shrink-0" />
@@ -219,7 +219,7 @@ export default function WhoWeArePage() {
                           <p className="text-xs text-slate-500">{service.shortTag}</p>
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0044ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0044ff]" />
                     </Link>
                   ))}
                 </div>

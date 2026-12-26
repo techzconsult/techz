@@ -65,7 +65,7 @@ export default function ClientsMarquee() {
             {CLIENT_LOGOS.map((logo, idx) => (
               <div
                 key={`set1-${idx}`}
-                className="group h-22 sm:h-24 w-44 sm:w-52 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/85 hover:border-[#0044ff]/50 hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_rgba(0,68,255,0.22)] transition-all duration-300 flex items-center justify-center shrink-0"
+                className="group h-22 sm:h-24 w-44 sm:w-52 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/85 hover:border-[#0044ff]/35 hover:shadow-[0_12px_30px_-14px_rgba(2,11,31,0.14)] transition-all duration-300 flex items-center justify-center shrink-0"
               >
                 <div className="relative w-full h-full">
                   <Image
@@ -89,7 +89,7 @@ export default function ClientsMarquee() {
             {CLIENT_LOGOS.map((logo, idx) => (
               <div
                 key={`set2-${idx}`}
-                className="group h-22 sm:h-24 w-44 sm:w-52 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/85 hover:border-[#0044ff]/50 hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_rgba(0,68,255,0.22)] transition-all duration-300 flex items-center justify-center shrink-0"
+                className="group h-22 sm:h-24 w-44 sm:w-52 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/85 hover:border-[#0044ff]/35 hover:shadow-[0_12px_30px_-14px_rgba(2,11,31,0.14)] transition-all duration-300 flex items-center justify-center shrink-0"
               >
                 <div className="relative w-full h-full">
                   <Image

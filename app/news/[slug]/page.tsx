@@ -10,11 +10,6 @@ import {
   CheckCircle2,
   Flame,
   Calendar,
-  Tag,
-  Facebook,
-  Instagram,
-  Linkedin,
-  BookOpen,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -88,21 +83,9 @@ export default async function NewsArticlePage({
               {article.title}
             </h1>
 
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed mb-6">
+            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
               {article.subtitle}
             </p>
-
-            {article.tags && article.tags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-300 pt-5 border-t border-white/10">
-                <Tag className="w-3.5 h-3.5 text-[#00d4ff] shrink-0" />
-                <span className="font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Topics:
-                </span>
-                <span className="text-white/90 font-medium">
-                  {article.tags.join(' · ')}
-                </span>
-              </div>
-            )}
           </div>
         </section>
 
@@ -182,123 +165,7 @@ export default async function NewsArticlePage({
             ))}
           </div>
 
-          {/* DEEPER UPDATE CALLOUT */}
-          {article.deeperUpdate && (
-            <section className="mt-12 rounded-2xl bg-[#f4f7fc] border border-slate-200 p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#0044ff] mb-2.5">
-                <BookOpen className="w-4 h-4" />
-                <span>Strategic Implementation Brief</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#0f172a] mb-3">
-                {article.deeperUpdate.heading}
-              </h3>
-              <p className="text-base text-slate-700 leading-[1.8]">
-                {article.deeperUpdate.content}
-              </p>
-            </section>
-          )}
-
-          {/* NATURAL SOCIAL BACKLINKS & RELATED PRACTICE */}
-          <section
-            aria-label="Continue reading and connect with Techzconsult"
-            className="mt-12 pt-8 border-t border-slate-200"
-          >
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b47d0f] mb-2">
-              STAY CONNECTED WITH TECHZCONSULT
-            </p>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
-              {article.socialPrompt ||
-                'Explore more insights on practical AI engineering, modern web architecture, and business growth across our official community channels.'}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-              <a
-                href="https://www.facebook.com/techzconsult"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-2xl bg-[#f8fafc] border border-slate-200 hover:bg-white hover:border-[#0044ff]/50 hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(0,68,255,0.2)] transition-all duration-300"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#0044ff] group-hover:bg-[#0044ff] group-hover:text-white transition-colors flex items-center justify-center">
-                    <Facebook className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-[#0f172a] group-hover:text-[#0044ff] transition-colors">
-                      Facebook
-                    </p>
-                    <p className="text-xs text-slate-500">Updates &amp; discussions</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0044ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-
-              <a
-                href="https://www.instagram.com/techzconsult/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-2xl bg-[#f8fafc] border border-slate-200 hover:bg-white hover:border-[#0044ff]/50 hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(0,68,255,0.2)] transition-all duration-300"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#0044ff] group-hover:bg-[#0044ff] group-hover:text-white transition-colors flex items-center justify-center">
-                    <Instagram className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-[#0f172a] group-hover:text-[#0044ff] transition-colors">
-                      Instagram
-                    </p>
-                    <p className="text-xs text-slate-500">Visual highlights &amp; tips</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0044ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/company/techzconsult"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-2xl bg-[#f8fafc] border border-slate-200 hover:bg-white hover:border-[#0044ff]/50 hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(0,68,255,0.2)] transition-all duration-300"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-[#0044ff] group-hover:bg-[#0044ff] group-hover:text-white transition-colors flex items-center justify-center">
-                    <Linkedin className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-[#0f172a] group-hover:text-[#0044ff] transition-colors">
-                      LinkedIn
-                    </p>
-                    <p className="text-xs text-slate-500">Enterprise briefings</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0044ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-            </div>
-
-            <p className="text-xs text-slate-500">
-              Related practices:{' '}
-              <Link
-                href="/services/ai-engineering"
-                className="text-[#0044ff] font-semibold hover:underline"
-              >
-                AI Engineering
-              </Link>{' '}
-              ·{' '}
-              <Link
-                href="/services/full-stack-engineering"
-                className="text-[#0044ff] font-semibold hover:underline"
-              >
-                Full Stack Engineering
-              </Link>{' '}
-              ·{' '}
-              <Link
-                href="/services/business-process-outsourcing"
-                className="text-[#0044ff] font-semibold hover:underline"
-              >
-                Business Process Outsourcing
-              </Link>
-            </p>
-          </section>
-
-          <div className="mt-12 rounded-3xl bg-[#020b1f] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="mt-16 rounded-3xl bg-[#020b1f] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="max-w-lg">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#eab93c] mb-2">
                 WORK WITH TECHZCONSULT
@@ -312,10 +179,10 @@ export default async function NewsArticlePage({
             </div>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a] via-[#e5b53b] to-[#f4d26d] ring-1 ring-inset ring-white/50 hover:brightness-105 transition-all whitespace-nowrap shrink-0"
             >
               <span>Talk to Our Team</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </article>
@@ -349,7 +216,7 @@ export default async function NewsArticlePage({
                   <Link
                     key={item.slug}
                     href={`/news/${item.slug}`}
-                    className="group flex flex-col justify-between rounded-2xl bg-white border border-slate-200 hover:-translate-y-1.5 hover:border-[#0044ff] hover:shadow-[0_24px_48px_-18px_rgba(0,68,255,0.22)] transition-all duration-300 overflow-hidden"
+                    className="group flex flex-col justify-between bg-white border border-slate-200 hover:border-[#0044ff] hover:shadow-lg transition-all overflow-hidden"
                   >
                     <div className="p-6 flex flex-col justify-between min-h-[220px]">
                       <div>

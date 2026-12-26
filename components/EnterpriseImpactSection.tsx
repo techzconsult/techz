@@ -174,10 +174,10 @@ export default function EnterpriseImpactSection() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveIndex(idx)}
-                    className={`group w-full text-left py-6 px-4 sm:px-5 transition-all duration-300 flex items-start justify-between gap-4 cursor-pointer rounded-xl ${
+                    className={`group w-full text-left py-6 px-4 sm:px-5 transition-all duration-200 flex items-start justify-between gap-4 cursor-pointer rounded-xl ${
                       isSelected
-                        ? 'bg-[#f4f7fc] text-[#091326] shadow-xs'
-                        : 'bg-transparent hover:bg-slate-50 hover:translate-x-1 text-slate-600'
+                        ? 'bg-[#f4f7fc] text-[#091326]'
+                        : 'bg-transparent hover:bg-slate-50/90 text-slate-600'
                     }`}
                   >
                     <div className="flex items-start gap-4 sm:gap-5 min-w-0">
@@ -185,7 +185,7 @@ export default function EnterpriseImpactSection() {
                         className={`text-sm font-bold tabular-nums pt-0.5 transition-colors ${
                           isSelected
                             ? 'text-[#0044ff]'
-                            : 'text-slate-400 group-hover:text-[#0044ff]'
+                            : 'text-slate-400 group-hover:text-slate-600'
                         }`}
                       >
                         {item.index}
@@ -195,7 +195,7 @@ export default function EnterpriseImpactSection() {
                           className={`text-base sm:text-lg font-bold tracking-[-0.015em] transition-colors ${
                             isSelected
                               ? 'text-[#091326]'
-                              : 'text-[#091326]/75 group-hover:text-[#0044ff]'
+                              : 'text-[#091326]/75 group-hover:text-[#091326]'
                           }`}
                         >
                           {item.tabLabel}
@@ -207,10 +207,10 @@ export default function EnterpriseImpactSection() {
                     </div>
 
                     <ArrowRight
-                      className={`w-4 h-4 shrink-0 mt-1.5 transition-all duration-300 ${
+                      className={`w-4 h-4 shrink-0 mt-1.5 transition-all ${
                         isSelected
                           ? 'text-[#0044ff] translate-x-0.5'
-                          : 'text-slate-300 group-hover:text-[#0044ff] group-hover:translate-x-1'
+                          : 'text-slate-300 group-hover:text-slate-500'
                       }`}
                     />
                   </button>
@@ -251,13 +251,13 @@ export default function EnterpriseImpactSection() {
                 className="flex flex-col"
               >
                 {/* Clean Framed Photography */}
-                <div className="group relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
                   <Image
                     src={current.image}
                     alt={current.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className={`object-cover group-hover:scale-105 transition-transform duration-700 ${current.imagePosition ?? 'object-center'}`}
+                    className={`object-cover ${current.imagePosition ?? 'object-center'}`}
                     referrerPolicy="no-referrer"
                   />
                 </div>

@@ -5,13 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Network,
+  Cpu,
   ArrowRight,
   ArrowUpRight,
-  Layers,
+  Bot,
   Database,
   Shield,
-  FileSearch,
+  Sparkles,
   CheckCircle2,
   Eye,
   Workflow,
@@ -39,7 +39,7 @@ const AI_PIPELINE_STAGES = [
   {
     step: '02',
     title: 'Custom LLMs & Private RAG',
-    icon: FileSearch,
+    icon: Sparkles,
     summary:
       'Deploy domain-grounded reasoning engines with verifiable citations, zero hallucination guardrails, and full data privacy inside your VPC.',
     specs: [
@@ -52,7 +52,7 @@ const AI_PIPELINE_STAGES = [
   {
     step: '03',
     title: 'Autonomous Workflow Agents',
-    icon: Workflow,
+    icon: Bot,
     summary:
       'Orchestrate multi-step AI agents that securely invoke internal APIs, process invoices, triage customer tickets, and escalate edge cases to humans.',
     specs: [
@@ -79,7 +79,7 @@ const AI_PIPELINE_STAGES = [
 
 const AI_USE_CASES = [
   {
-    icon: Layers,
+    icon: Bot,
     category: 'Enterprise Copilots',
     title: 'Private Knowledge & Legal Intelligence',
     description:
@@ -148,7 +148,7 @@ export default function AiEngineeringPage() {
               className="max-w-3xl"
             >
               <div className="inline-flex items-center gap-2.5 text-[#00d4ff] text-xs font-bold uppercase tracking-[0.22em] mb-5">
-                <Network className="w-4 h-4" />
+                <Cpu className="w-4 h-4" />
                 <span>Service 02 · Applied Artificial Intelligence</span>
               </div>
 
@@ -214,10 +214,10 @@ export default function AiEngineeringPage() {
                     key={stage.step}
                     type="button"
                     onClick={() => setActiveStage(idx)}
-                    className={`group text-left p-6 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                    className={`text-left p-6 rounded-2xl border transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#0b63f6] border-[#38bdf8]/60 text-white shadow-[0_12px_36px_-8px_rgba(11,99,246,0.55)] -translate-y-0.5'
-                        : 'bg-white/[0.03] border-white/10 text-slate-300 hover:bg-white/[0.07] hover:border-[#38bdf8]/40 hover:-translate-y-1 hover:shadow-[0_16px_36px_-14px_rgba(0,212,255,0.22)]'
+                        ? 'bg-[#0b63f6] border-[#38bdf8]/60 text-white shadow-[0_12px_36px_-8px_rgba(11,99,246,0.55)]'
+                        : 'bg-white/[0.03] border-white/10 text-slate-300 hover:bg-white/[0.06] hover:border-white/25'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-4">
@@ -228,7 +228,7 @@ export default function AiEngineeringPage() {
                       >
                         STAGE {stage.step}
                       </span>
-                      <Icon className={`w-5 h-5 transition-transform duration-300 group-hover:scale-110 ${active ? 'text-white' : 'text-[#00d4ff]'}`} />
+                      <Icon className={`w-5 h-5 ${active ? 'text-white' : 'text-[#00d4ff]'}`} />
                     </div>
                     <h3 className="text-lg font-semibold leading-snug">{stage.title}</h3>
                   </button>
@@ -298,16 +298,16 @@ export default function AiEngineeringPage() {
                 return (
                   <div
                     key={uc.title}
-                    className="group p-8 rounded-3xl bg-[#f8fafc] border border-slate-200 flex flex-col justify-between hover:bg-white hover:border-[#0044ff]/50 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-18px_rgba(0,68,255,0.2)] transition-all duration-300"
+                    className="p-8 rounded-3xl bg-[#f8fafc] border border-slate-200 flex flex-col justify-between hover:border-[#0044ff]/50 transition-colors"
                   >
                     <div>
-                      <div className="w-12 h-12 rounded-2xl bg-[#020b1f] text-[#00d4ff] group-hover:bg-[#0044ff] group-hover:text-white group-hover:scale-105 transition-all duration-300 flex items-center justify-center mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-[#020b1f] text-[#00d4ff] flex items-center justify-center mb-6">
                         <Icon className="w-6 h-6" />
                       </div>
                       <p className="text-xs font-bold uppercase tracking-wider text-[#0044ff] mb-2">
                         {uc.category}
                       </p>
-                      <h3 className="text-xl font-bold text-[#0f172a] group-hover:text-[#0044ff] transition-colors mb-3">{uc.title}</h3>
+                      <h3 className="text-xl font-bold text-[#0f172a] mb-3">{uc.title}</h3>
                       <p className="text-sm text-slate-600 leading-relaxed mb-6">
                         {uc.description}
                       </p>

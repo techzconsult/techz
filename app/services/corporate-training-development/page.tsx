@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   HeartHandshake,
+  Sparkles,
   Award,
   MessageSquareHeart,
   Target,
@@ -289,7 +290,7 @@ export default function CorporateTrainingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14">
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#f4d26d] mb-4">
-                  <Award className="w-4 h-4" />
+                  <Sparkles className="w-4 h-4" />
                   <span>FLAGSHIP SIGNATURE PROGRAMME · 10X LEADERSHIP ACADEMY</span>
                 </div>
 
@@ -373,7 +374,7 @@ export default function CorporateTrainingPage() {
                   {PSYCHOLOGICAL_SAFETY_OUTCOMES.map((outcome, idx) => (
                     <li
                       key={outcome}
-                      className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-[#f4d26d]/40 hover:-translate-y-0.5 transition-all duration-300"
+                      className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.04] border border-white/10"
                     >
                       <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#c8931a] via-[#e5b53b] to-[#f4d26d] text-[#020b1f] text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">
                         {idx + 1}
@@ -457,10 +458,10 @@ export default function CorporateTrainingPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedIdx(idx)}
-                    className={`group text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between gap-3 ${
+                    className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                       active
-                        ? 'bg-[#020b1f] text-white border-[#020b1f] shadow-[0_14px_30px_-10px_rgba(2,11,31,0.45)] -translate-y-0.5'
-                        : 'bg-[#f8fafc] text-[#081226] border-slate-200 hover:border-[#0044ff]/60 hover:bg-white hover:-translate-y-1 hover:shadow-[0_12px_28px_-14px_rgba(0,68,255,0.22)]'
+                        ? 'bg-[#020b1f] text-white border-[#020b1f] shadow-[0_14px_30px_-10px_rgba(2,11,31,0.45)]'
+                        : 'bg-[#f8fafc] text-[#081226] border-slate-200 hover:border-[#0044ff]/60 hover:bg-white'
                     }`}
                   >
                     <div className="flex items-center justify-between">
