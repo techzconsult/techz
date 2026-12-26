@@ -739,10 +739,10 @@ export default function BusinessProcessOutsourcingPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/services/corporate-training-development"
+                href="/services/social-media-management"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-[#020b1f] bg-gradient-to-r from-[#c8931a]/18 via-[#e5b53b]/22 to-[#f4d26d]/18 backdrop-blur-md border border-[#c8931a]/50 hover:bg-[#e5b53b]/30 transition-all"
               >
-                <span>10X Leadership Academy</span>
+                <span>Social Media Management</span>
               </Link>
             </div>
           </div>

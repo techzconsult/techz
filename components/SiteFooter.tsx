@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, MapPin, Phone, Mail, Linkedin, Instagram, Facebook } from 'lucide-react';
 import whiteLogo from '@/public/assets/aistudio/techz_consult_white_transparent_9484d212.png';
-import { SERVICES_LIST, CONTACT_INFO } from '@/lib/services-data';
+import { SERVICES_LIST, CONTACT_INFO, COMPANY_PROFILE_URL } from '@/lib/services-data';
 
 const SOCIAL_LINKS = [
   {
@@ -130,6 +130,16 @@ export default function SiteFooter() {
               <Link href="/who-we-are" className="hover:text-[#f4d26d] transition-colors">
                 Who We Are
               </Link>
+            </li>
+            <li>
+              <a
+                href={COMPANY_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#f4d26d] transition-colors"
+              >
+                Company Profile
+              </a>
             </li>
             <li>
               <Link href="/news" className="hover:text-[#f4d26d] transition-colors">

@@ -12,6 +12,7 @@ import {
   Cpu,
   GraduationCap,
   Layers,
+  Megaphone,
   X,
   ShieldCheck,
   Briefcase,
@@ -85,6 +86,12 @@ const STRATEGIC_PILLAR_META: Record<
     longBody:
       'We go far beyond IT outsourcing—delivering dedicated, professionally governed specialists across Business Development, Human Resources, Finance, Administration, Customer Care, and Digital operations for onsite, hybrid, or remote structures.',
   },
+  'social-media-management': {
+    kicker: 'PILLAR 05 — SOCIAL MEDIA MANAGEMENT',
+    pillarTitle: 'Building High-Trust Digital Brands',
+    longBody:
+      'We plan, produce, manage, and scale social media ecosystems across LinkedIn, Instagram, and Facebook—combining brand storytelling, creative consistency, community engagement, paid campaigns, and performance reporting that drives real commercial growth.',
+  },
 };
 
 function ServiceIcon({
@@ -109,6 +116,9 @@ function ServiceIcon({
   }
   if (iconType === 'training') {
     return <GraduationCap className={`${className} stroke-[1.85]`} />;
+  }
+  if (iconType === 'social') {
+    return <Megaphone className={`${className} stroke-[1.85]`} />;
   }
   return <Layers className={`${className} stroke-[1.9]`} />;
 }
@@ -179,12 +189,12 @@ export default function TechzHero() {
                 business process solutions.
               </motion.p>
 
-              {/* 4 Capability Pillars */}
+              {/* 5 Capability Pillars */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.15 }}
-                className="w-full max-w-[690px] grid grid-cols-2 sm:grid-cols-4 mb-10"
+                className="w-full max-w-[740px] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 mb-10 gap-y-5"
               >
                 {SERVICES_LIST.map((pillar, index) => {
                   const isSelected = selectedPillar?.slug === pillar.slug;
@@ -195,24 +205,28 @@ export default function TechzHero() {
                       onClick={() =>
                         setSelectedPillar(isSelected ? null : pillar)
                       }
-                      className={`group text-left flex flex-col items-start py-2 transition-all cursor-pointer ${
+                      className={`group text-left flex flex-col items-start py-1.5 transition-all cursor-pointer ${
                         index === 0
-                          ? 'pr-4 sm:pr-6'
+                          ? 'pr-4'
                           : index === SERVICES_LIST.length - 1
-                          ? 'pl-4 sm:pl-6 border-l border-slate-300'
-                          : 'px-4 sm:px-6 border-l border-slate-300'
-                      } ${index >= 2 ? 'mt-6 sm:mt-0' : ''}`}
+                          ? 'pl-4 lg:border-l border-slate-300'
+                          : index === 3
+                          ? 'pr-4 sm:px-4 sm:border-l-0 lg:border-l border-slate-300'
+                          : 'px-4 border-l border-slate-300'
+                      }`}
                     >
                       <div
-                        className={`mb-3.5 h-11 flex items-center group-hover:scale-105 transition-transform ${
-                          pillar.iconType === 'training' ? 'text-[#00b4ff]' : 'text-[#0033ff]'
+                        className={`mb-3 h-10 flex items-center group-hover:scale-105 transition-transform ${
+                          pillar.iconType === 'training' || pillar.iconType === 'social'
+                            ? 'text-[#0099ff]'
+                            : 'text-[#0033ff]'
                         }`}
                       >
-                        <ServiceIcon iconType={pillar.iconType} />
+                        <ServiceIcon iconType={pillar.iconType} className="w-9 h-9" />
                       </div>
 
                       <div
-                        className={`text-[15.5px] sm:text-[16.5px] font-semibold leading-[1.28] tracking-[-0.01em] transition-colors ${
+                        className={`text-[14px] sm:text-[14.5px] font-semibold leading-[1.28] tracking-[-0.01em] transition-colors ${
                           isSelected
                             ? 'text-[#0044ff]'
                             : 'text-[#0f172a] group-hover:text-[#0055ff]'
@@ -443,29 +457,30 @@ export default function TechzHero() {
         <TestimonialsSection />
 
         {/* =====================================================================
-            SECTION 3: "OUR FOUR STRATEGIC SERVICES" (Matches Screenshot 1
-            layout in Techzconsult Blue Theme with Golden Gradient Buttons!)
+            SECTION 3: "OUR FIVE STRATEGIC SERVICES" (Balanced 3-over-2 Bento Grid)
            ===================================================================== */}
         <section id="about" className="w-full bg-[#f4f7fc] border-b border-slate-200/80 py-20 sm:py-24 lg:py-28">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
-            {/* Top Heading & Intro (View All Services button removed) */}
+            {/* Top Heading & Intro */}
             <div className="mb-14 max-w-3xl">
               <h2 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-[-0.02em] text-[#020b1f] mb-5">
-                OUR FOUR STRATEGIC SERVICES
+                OUR FIVE STRATEGIC SERVICES
               </h2>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Techzconsult is built around four interconnected service pillars. Together, they represent our complete commitment to engineering resilient technology, applied AI, 10X leadership development, and multi-function business process outsourcing.
+                Techzconsult is built around five interconnected service pillars. Together, they represent our complete commitment to engineering resilient technology, applied AI, 10X leadership development, multi-function business process outsourcing, and strategic social media management.
               </p>
             </div>
 
-            {/* 4 Tall Elevated Rounded White Pillar Cards matching Screenshot 1 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
-              {SERVICES_LIST.map((service) => {
+            {/* 5 Elevated Rounded White Pillar Cards — Balanced 3-over-2 layout */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-7">
+              {SERVICES_LIST.map((service, idx) => {
                 const meta = STRATEGIC_PILLAR_META[service.slug];
                 return (
                   <div
                     key={service.slug}
-                    className="group bg-white rounded-[28px] p-8 sm:p-9 shadow-[0_20px_50px_-22px_rgba(2,11,31,0.12)] border border-slate-200/70 hover:border-[#0044ff]/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                    className={`group bg-white rounded-[28px] p-8 sm:p-9 shadow-[0_20px_50px_-22px_rgba(2,11,31,0.12)] border border-slate-200/70 hover:border-[#0044ff]/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between ${
+                      idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+                    }`}
                   >
                     <div>
                       {/* Large Bold Number in Techzconsult Blue */}
@@ -649,14 +664,16 @@ export default function TechzHero() {
               </Link>
             </div>
 
-            {/* 4-Column Sharp Architectural Grid with Blue Hover Flip (Screenshot 2 style) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 bg-white">
+            {/* 5-Service Balanced 3-over-2 Architectural Grid with Blue Hover Flip */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 border border-slate-200 bg-white">
               {SERVICES_LIST.map((service, idx) => (
                 <Link
                   key={service.slug}
                   href={service.href}
-                  className={`group relative min-h-[370px] p-8 sm:p-10 flex flex-col justify-between bg-white hover:bg-gradient-to-br hover:from-[#002bff] hover:via-[#0055ff] hover:to-[#0088ff] transition-all duration-300 overflow-hidden ${
-                    idx < 3 ? 'border-b lg:border-b-0 lg:border-r border-slate-200' : ''
+                  className={`group relative min-h-[340px] p-8 sm:p-10 flex flex-col justify-between bg-white hover:bg-gradient-to-br hover:from-[#002bff] hover:via-[#0055ff] hover:to-[#0088ff] transition-all duration-300 overflow-hidden ${
+                    idx < 3
+                      ? `lg:col-span-2 border-b border-slate-200 ${idx < 2 ? 'lg:border-r' : ''}`
+                      : `lg:col-span-3 ${idx === 3 ? 'border-b md:border-b-0 lg:border-r border-slate-200' : ''}`
                   }`}
                 >
                   {/* Top Row: Short horizontal rule + Oversized faint architectural number */}

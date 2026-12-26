@@ -201,7 +201,7 @@ export default function WhoWeArePage() {
                   ONE UNIFIED PARTNER
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-bold text-[#0f172a] tracking-tight">
-                  Four integrated practices built to accelerate your roadmap
+                  Five integrated practices built to accelerate your roadmap
                 </h2>
                 <div className="space-y-3">
                   {SERVICES_LIST.map((service) => (

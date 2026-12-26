@@ -2,14 +2,18 @@ import fullstackImg from '@/src/assets/images/service_fullstack_engineering_1795
 import aiImg from '@/src/assets/images/service_ai_engineering_1795958455251.jpg';
 import trainingImg from '@/src/assets/images/service_corporate_training_1795958456540.jpg';
 import bpoImg from '@/src/assets/images/service_bpo_operations_1795958457700.jpg';
+import socialMediaImg from '@/src/assets/images/service_social_media_studio_1798292147119.jpg';
 import hubImg from '@/src/assets/images/innovation_hub_colombo_1795958459297.jpg';
 import type { StaticImageData } from 'next/image';
+
+export const COMPANY_PROFILE_URL = '/assets/business-profile.pdf';
 
 export type ServiceSlug =
   | 'full-stack-engineering'
   | 'ai-engineering'
   | 'corporate-training-development'
-  | 'business-process-outsourcing';
+  | 'business-process-outsourcing'
+  | 'social-media-management';
 
 export interface ServiceItem {
   number: string;
@@ -25,7 +29,7 @@ export interface ServiceItem {
   metrics: string;
   image: StaticImageData;
   imageAlt: string;
-  iconType: 'code' | 'ai' | 'training' | 'bpo';
+  iconType: 'code' | 'ai' | 'training' | 'bpo' | 'social';
 }
 
 export const INNOVATION_HUB_IMAGE = hubImg;
@@ -114,6 +118,27 @@ export const SERVICES_LIST: ServiceItem[] = [
     image: bpoImg,
     imageAlt: 'Techzconsult Business Process Outsourcing multi-functional operations center',
     iconType: 'bpo',
+  },
+  {
+    number: '05',
+    slug: 'social-media-management',
+    href: '/services/social-media-management',
+    title: 'Social Media Management',
+    titleLines: ['Social Media', 'Management'],
+    shortTag: 'Brand Strategy, Content Systems & Growth Campaigns',
+    badge: 'DIGITAL BRAND & SOCIAL GROWTH',
+    summary:
+      'Strategic social media management covering content planning, visual storytelling, community engagement, paid campaigns, and performance analytics across LinkedIn, Instagram, and Facebook.',
+    deliverables: [
+      'Channel Strategy, Content Calendars & Brand Storytelling',
+      'Creative Production, Short-Form Video & Community Management',
+      'Targeted Paid Social Campaigns & Monthly Growth Analytics',
+    ],
+    outcome: 'Consistent brand authority, stronger audience trust, and measurable lead generation',
+    metrics: 'LinkedIn · Instagram · Facebook · Paid Campaigns',
+    image: socialMediaImg,
+    imageAlt: 'Modern corporate social media management and campaign analytics studio overlooking a city skyline at dusk',
+    iconType: 'social',
   },
 ];
 

@@ -29,7 +29,7 @@ const TERMS_SECTIONS = [
     number: '02',
     title: 'Scope of Services & Engagement Agreements',
     paragraphs: [
-      'Techzconsult operates across four core practice areas: (1) Full Stack Engineering, (2) AI Engineering, (3) Corporate Training & Development (including the 10X Leadership Academy and Psychological Safety in the Workplace programme), and (4) Multi-Function Business Process Outsourcing (covering Business Development, Human Resources, Finance, Administration, Customer Care, and Technical Operations).',
+      'Techzconsult operates across five core practice areas: (1) Full Stack Engineering, (2) AI Engineering, (3) Corporate Training & Development (including the 10X Leadership Academy and Psychological Safety in the Workplace programme), (4) Multi-Function Business Process Outsourcing (covering Business Development, Human Resources, Finance, Administration, Customer Care, and Technical Operations), and (5) Social Media Management (covering brand strategy, content creation, community management, and paid social campaigns).',
       'Specific deliverables, project timelines, service level expectations, fee schedules, and acceptance criteria for commercial engagements are governed by a formal written Master Services Agreement (MSA), Statement of Work (SOW), Training Proposal, or BPO Service Contract executed between Techzconsult and the Client. In the event of any conflict between these general Terms and a signed Client Agreement, the express written provisions of the signed Client Agreement shall prevail.',
     ],
   },

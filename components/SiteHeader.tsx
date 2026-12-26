@@ -16,15 +16,21 @@ import {
   Cpu,
   GraduationCap,
   Layers,
+  Megaphone,
 } from 'lucide-react';
 import blueLogo from '@/public/assets/aistudio/Techz_Consult_Blue_Logo_88d1c1ca.png';
-import { SERVICES_LIST, type ServiceItem } from '@/lib/services-data';
+import {
+  SERVICES_LIST,
+  COMPANY_PROFILE_URL,
+  type ServiceItem,
+} from '@/lib/services-data';
 import { NEWS_ARTICLES, type NewsArticle } from '@/lib/news-data';
 
 function NavServiceIcon({ iconType }: { iconType: ServiceItem['iconType'] }) {
   if (iconType === 'code') return <Code2 className="w-4 h-4" />;
   if (iconType === 'ai') return <Cpu className="w-4 h-4" />;
   if (iconType === 'training') return <GraduationCap className="w-4 h-4" />;
+  if (iconType === 'social') return <Megaphone className="w-4 h-4" />;
   return <Layers className="w-4 h-4" />;
 }
 
@@ -101,7 +107,7 @@ export default function SiteHeader() {
 
           {/* Center: Clean Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-8 xl:gap-10 text-[14.5px] font-semibold text-[#081226]"
+            className="hidden lg:flex items-center gap-6 xl:gap-8 text-[14px] xl:text-[14.5px] font-semibold text-[#081226]"
             aria-label="Primary Navigation"
           >
             <Link
@@ -122,7 +128,16 @@ export default function SiteHeader() {
               Who We Are
             </Link>
 
-            {/* Clean Smooth Dark Dropdown for Our Solutions (Strictly 4 services) */}
+            <a
+              href={COMPANY_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#0044ff]"
+            >
+              Company Profile
+            </a>
+
+            {/* Clean Smooth Dark Dropdown for Our Solutions (5 services) */}
             <div
               className="relative"
               onMouseEnter={() => setSolutionsOpen(true)}
@@ -281,6 +296,16 @@ export default function SiteHeader() {
                   >
                     Who We Are
                   </Link>
+
+                  <a
+                    href={COMPANY_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3.5 py-3 rounded-xl text-[15px] font-semibold text-[#081226] hover:bg-slate-100 transition-colors"
+                  >
+                    Company Profile
+                  </a>
 
                   {/* Smooth Collapsible Dark Sub-Menu Accordion for Our Solutions */}
                   <div className="rounded-2xl overflow-hidden border border-slate-200/80">
